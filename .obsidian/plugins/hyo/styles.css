@@ -1063,9 +1063,11 @@ button.hyo-ask-send:disabled {
   overflow-x: auto;
   overflow-y: hidden;
   gap: 2px;
+  scrollbar-width: none;
 }
 
 .hyo-tabs-left::-webkit-scrollbar {
+  display: none;
   height: 0;
 }
 
@@ -3867,6 +3869,11 @@ button.hyo-ask-send:disabled {
   background: var(--background-modifier-hover);
 }
 .is-mobile .hyo-input {
+  /* Sized by its own height, which Hyo sets as the text grows. The shared
+     .hyo-input rule gives it flex: 1, and inside this column card that makes
+     the flex basis win over the height, pinning the box at one line. */
+  flex: 0 0 auto;
+  overflow-y: auto;
   width: 100%;
   min-width: 0;
   padding: 2px 2px 8px;
@@ -3878,7 +3885,7 @@ button.hyo-ask-send:disabled {
   line-height: 1.4;
   resize: none;
   min-height: 24px;
-  max-height: 150px;
+  max-height: 200px;
   /* This is a bare <textarea>, so it inherits Obsidian's default form styling
      AND the active theme's `textarea { border-radius: var(--input-radius) }`.
      The visible container is the .hyo-input-card around it — the textarea
@@ -4219,6 +4226,29 @@ button.hyo-ask-send:disabled {
 }
 .is-mobile .hyo-tab:hover .hyo-tab-close, .is-mobile .hyo-tab-active .hyo-tab-close {
   opacity: 1;
+}
+/* One tap switches tabs. iOS treats the first tap on anything that reveals
+   content on :hover as a hover and holds back the click, so a close button
+   that appears on hover made every switch take two taps. On a phone the close
+   button only exists on the open tab and nothing changes on hover. The
+   callout and text selection are off so a long-press (rename) stays clean. */
+.is-mobile .hyo-tab:not(.hyo-tab-active) .hyo-tab-close {
+  display: none;
+}
+.is-mobile .hyo-tab {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  touch-action: pan-x;
+}
+@media (hover: none) {
+  .is-mobile .hyo-tab:hover {
+    color: var(--text-muted);
+    background: var(--background-secondary);
+  }
+  .is-mobile .hyo-tab-active:hover {
+    color: var(--text-normal);
+    background: var(--background-primary);
+  }
 }
 .is-mobile /* Working — Claude is running. Green "go" dot with a calm scale pulse: alive, .is-mobile but ambient (this is the constant background state, .is-mobile so it stays gentle). */
 .hyo-tab-dot {
