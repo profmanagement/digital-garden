@@ -112,8 +112,6 @@ This could mean that we should look for more local-first strategies, and I'm par
 - Replace versions that no longer get updates instead of hoping nobody notices them.
 - ✅ Done when: nothing I run is on an unsupported version.
 
----
-
 ## Saturday morning, a few weeks later
 
 Back to that Saturday morning. Same coffee, same quiet kitchen, and the phone buzzes once.

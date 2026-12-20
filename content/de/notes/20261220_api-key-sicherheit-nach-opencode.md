@@ -112,8 +112,6 @@ Das könnte bedeuten, dass wir nach mehr Local-first-Strategien suchen sollten, 
 - Versionen ersetzen, die keine Updates mehr erhalten, statt zu hoffen, dass sie niemand bemerkt.
 - ✅ Erledigt, wenn: nichts, was ich betreibe, auf einer nicht mehr unterstützten Version läuft.
 
----
-
 ## Samstagmorgen, ein paar Wochen später
 
 Zurück zu diesem Samstagmorgen. Derselbe Kaffee, dieselbe ruhige Küche, und das Handy summt einmal.
