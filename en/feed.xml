@@ -6,6 +6,27 @@
     <description>Notes on knowledge management, learning, and digital gardening</description>
     <language>en</language>
     <item>
+      <title>Saturday Morning, 100% Usage: What the OpenCode Incident Taught Me About API-Key Security</title>
+      <link>https://profmanagement.github.io/digital-garden/en/20261220_api-key-security-after-opencode.html</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <author>Maik@example.com (Maik)</author>
+      <category>AI</category>
+      <description><![CDATA[<h1 id="saturday-morning-100-usage-what-the-opencode-incident-taught-me-about-api-key-security">Saturday Morning, 100% Usage: What the OpenCode Incident Taught Me About API-Key Security</h1>
+<p class="note-byline">Maik &middot; 2026-12-20 &middot; 80% human</p>
+<h2 id="introduction">Introduction</h2>
+<p>Picture a developer on a quiet Saturday morning. The smell of fresh coffee fills the kitchen. The laptop is still closed, and the phone buzzes once. Then again. Then a third time.</p>
+<p>The first message says: <em>“You have reached 80% of your monthly usage.”</em> The second says 100%. The third is an invoice.</p>
+<p>Nobody has touched the laptop overnight. No agent was left running, no forgotten loop, no runaway script. And yet all night long, something has been using the developer’s API key, asking a frontier model hard questions, one after another, in endless loops, like a swarm of bots that never sleeps.</p>
+<p>That is roughly what some OpenCode users woke up to in October 2026. I keep thinking about it, because it could easily have been me.</p>
+<h2 id="why-would-anyone-attack-an-open-source-coding-tool">Why would anyone attack an open-source coding tool?</h2>
+<p>Why OpenCode? It’s not a bank. That was my first thought.</p>
+<p>API keys are the real currency in the AI world. A key to a frontier model, or to a distribution provider such as OpenCode that gives you access to a range of models, is like a prepaid card that anyone can use. Stolen keys can be resold, used to run expensive workloads for free, or combined with harvested payment data and tokens.</p>
+<p>OpenCode linked the incident to a “large-scale distillation attack”. This means that you put complex questions to a strong model, record its detailed reasoning, and use those answers to train a cheaper model of your own. What usually costs a fortune in API fees can be done at scale, and someone else pays the bill. To be fair, OpenCode hasn’t explained in detail how the breach and the distillation attack are connected, or whether this is organised crime or a black market. But the economic motive is obvious.</p>
+<p>Attackers look for prey where the most valuable things sit and where a leak is easy to exploit. OpenCode doesn’t have the walled garden and in-house AI infrastructure of the big platforms. Its value is the platform itself, which connects thousands of people and gives them access to a range of powerful models. Yeah, and once those keys were collected on one server, that server became a very attractive target.</p>
+<p>OpenCode cannot be seen as an isolated case. A few days later, PHP had its own wake-up call: PHP2Shell, two flaws that let attackers take over servers without logging in, affecting versions going back more than a decade. The mechanism is different, but the pattern is the same. A single open component sits underneath millions of servers, the underfinanced PHP developer team carries a huge responsibility, and old versions keep running in places where nobo]]></description>
+      <guid>https://profmanagement.github.io/digital-garden/en/20261220_api-key-security-after-opencode.html</guid>
+    </item>
+    <item>
       <title>OpenCode meets Academic Cloud: Sovereign Academic AI Workflows</title>
       <link>https://profmanagement.github.io/digital-garden/en/20261003_opencode-meets-academic-cloud.html</link>
       <pubDate>Sat, 03 Oct 2026 00:00:00 +0000</pubDate>

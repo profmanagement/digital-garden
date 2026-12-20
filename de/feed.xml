@@ -6,6 +6,27 @@
     <description>Notes on knowledge management, learning, and digital gardening</description>
     <language>de</language>
     <item>
+      <title>Samstagmorgen, 100 % Verbrauch: Was mich der OpenCode-Vorfall über API-Key-Sicherheit lehrt</title>
+      <link>https://profmanagement.github.io/digital-garden/de/20261220_api-key-sicherheit-nach-opencode.html</link>
+      <pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate>
+      <author>Maik@example.com (Maik)</author>
+      <category>KI</category>
+      <description><![CDATA[<h1 id="samstagmorgen-100-verbrauch-was-mich-der-opencode-vorfall-über-api-key-sicherheit-lehrt">Samstagmorgen, 100 % Verbrauch: Was mich der OpenCode-Vorfall über API-Key-Sicherheit lehrt</h1>
+<p class="note-byline">Maik &middot; 2026-12-20 &middot; 80% human</p>
+<h2 id="einleitung">Einleitung</h2>
+<p>Stellen wir uns eine Entwicklerin oder einen Entwickler an einem ruhigen Samstagmorgen vor. Der Duft von frischem Kaffee zieht durch die Küche. Der Laptop ist noch zugeklappt, das Handy summt einmal. Dann noch einmal. Dann ein drittes Mal.</p>
+<p>Die erste Nachricht lautet: <em>„Sie haben 80 % Ihres monatlichen Kontingents erreicht.”</em> Die zweite meldet 100 %. Die dritte ist eine Rechnung.</p>
+<p>Über Nacht hat niemand den Laptop angefasst. Kein Agent wurde laufen gelassen, keine vergessene Schleife, kein außer Kontrolle geratenes Skript. Und doch hat die ganze Nacht über etwas den API-Key benutzt, einem Frontier-Modell schwierige Fragen gestellt, eine nach der anderen, in Endlosschleifen, wie ein Bot-Schwarm, der nie schläft.</p>
+<p>Ungefähr so sind im Oktober 2026 einige OpenCode-Nutzende aufgewacht. Ich denke immer wieder darüber nach, denn es hätte leicht mich treffen können.</p>
+<h2 id="warum-sollte-jemand-ein-open-source-coding-tool-angreifen">Warum sollte jemand ein Open-Source-Coding-Tool angreifen?</h2>
+<p>Warum OpenCode? Es ist keine Bank. Das war mein erster Gedanke.</p>
+<p>API-Keys sind die eigentliche Währung der KI-Welt. Ein Schlüssel zu einem Frontier-Modell oder zu einem Vermittler wie OpenCode, der Zugang zu einer ganzen Reihe von Modellen bietet, ist wie eine Prepaid-Karte, die jeder benutzen kann. Gestohlene Keys lassen sich weiterverkaufen, für teure Workloads auf fremde Kosten nutzen oder mit erbeuteten Zahlungsdaten und Tokens kombinieren.</p>
+<p>OpenCode brachte den Vorfall mit einem „groß angelegten Distillation-Angriff” in Verbindung. Das heißt: Man stellt einem starken Modell komplexe Fragen, zeichnet seine detaillierten Begründungen auf und trainiert mit diesen Antworten ein günstigeres eigenes Modell. Was sonst ein Vermögen an API-Gebühren kostet, lässt sich so skalieren, und jemand anderes zahlt die Rechnung. Fairerweise hat OpenCode nicht im Detail erklärt, wie der Einbruch und der Distillation-Angriff zusammenhängen oder ob dahinter organisierte Kriminalität oder ein Schwarzmarkt steckt. Das wirtschaftliche Motiv liegt aber auf der Hand.</p>
+<p>Angreifer suchen dort nach Beute, wo die wertvollsten Dinge liegen und wo sich ein Leck leicht ausnutzen lässt. OpenCode hat nicht den ummauerten Garten und die hauseigene KI-Infrastruktur der großen Plattformen. Sein Wert ist die Plattform selbst, die Tausende Menschen verbindet und Zugang zu einer Reihe leistungsfähiger Modelle bietet. Ja, und sobald diese Keys auf einem Server gesammelt waren, wurde dieser Server zu einem sehr attraktiven Ziel.</p>
+<p>OpenCode lässt sich nicht als Einzelfall betrachten. Wenige Tage später erlebte PHP s]]></description>
+      <guid>https://profmanagement.github.io/digital-garden/de/20261220_api-key-sicherheit-nach-opencode.html</guid>
+    </item>
+    <item>
       <title>OpenCode meets Academic Cloud: souveräne akademische KI-Workflows</title>
       <link>https://profmanagement.github.io/digital-garden/de/20261003_opencode-academic-cloud.html</link>
       <pubDate>Sat, 03 Oct 2026 00:00:00 +0000</pubDate>

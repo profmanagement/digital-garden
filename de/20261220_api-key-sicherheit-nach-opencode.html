@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Maik" />
+  <meta name="description" content="Gestohlene API-Keys, ein Distillation-Angriff und ungepatchtes PHP. Acht praktische Schritte, damit der Schaden klein bleibt, wenn ein Key abfließt." />
+  <title>Samstagmorgen, 100 % Verbrauch: Was mich der OpenCode-Vorfall über API-Key-Sicherheit lehrt</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+<nav class="site-nav">
+  <a class="nav-logo" href="index.html">🪴 Digital Garden</a>
+  <span class="nav-links">
+    <a href="index.html">HOME</a>
+    <span class="nav-sep">|</span>
+    <a href="about.html">ÜBER MICH</a>
+  </span>
+  <span class="nav-right">
+    <span class="nav-lang"><a href="../en/20261220_api-key-security-after-opencode.html">EN</a> &middot; <a href="20261220_api-key-sicherheit-nach-opencode.html">DE</a></span>
+    <a class="nav-search" href="search.html">&#x1F50D;</a>
+  </span>
+</nav>
+<p><a class="nav-back" href="index.html">&larr; Zurück</a></p>
+<p class="note-category-label">KI</p>
+<h1 id="samstagmorgen-100-verbrauch-was-mich-der-opencode-vorfall-über-api-key-sicherheit-lehrt">Samstagmorgen, 100 % Verbrauch: Was mich der OpenCode-Vorfall über API-Key-Sicherheit lehrt</h1>
+<p class="note-byline">Maik &middot; 2026-12-20 &middot; 80% human</p>
+<h2 id="einleitung">Einleitung</h2>
+<p>Stellen wir uns eine Entwicklerin oder einen Entwickler an einem ruhigen Samstagmorgen vor. Der Duft von frischem Kaffee zieht durch die Küche. Der Laptop ist noch zugeklappt, das Handy summt einmal. Dann noch einmal. Dann ein drittes Mal.</p>
+<p>Die erste Nachricht lautet: <em>„Sie haben 80 % Ihres monatlichen Kontingents erreicht.”</em> Die zweite meldet 100 %. Die dritte ist eine Rechnung.</p>
+<p>Über Nacht hat niemand den Laptop angefasst. Kein Agent wurde laufen gelassen, keine vergessene Schleife, kein außer Kontrolle geratenes Skript. Und doch hat die ganze Nacht über etwas den API-Key benutzt, einem Frontier-Modell schwierige Fragen gestellt, eine nach der anderen, in Endlosschleifen, wie ein Bot-Schwarm, der nie schläft.</p>
+<p>Ungefähr so sind im Oktober 2026 einige OpenCode-Nutzende aufgewacht. Ich denke immer wieder darüber nach, denn es hätte leicht mich treffen können.</p>
+<h2 id="warum-sollte-jemand-ein-open-source-coding-tool-angreifen">Warum sollte jemand ein Open-Source-Coding-Tool angreifen?</h2>
+<p>Warum OpenCode? Es ist keine Bank. Das war mein erster Gedanke.</p>
+<p>API-Keys sind die eigentliche Währung der KI-Welt. Ein Schlüssel zu einem Frontier-Modell oder zu einem Vermittler wie OpenCode, der Zugang zu einer ganzen Reihe von Modellen bietet, ist wie eine Prepaid-Karte, die jeder benutzen kann. Gestohlene Keys lassen sich weiterverkaufen, für teure Workloads auf fremde Kosten nutzen oder mit erbeuteten Zahlungsdaten und Tokens kombinieren.</p>
+<p>OpenCode brachte den Vorfall mit einem „groß angelegten Distillation-Angriff” in Verbindung. Das heißt: Man stellt einem starken Modell komplexe Fragen, zeichnet seine detaillierten Begründungen auf und trainiert mit diesen Antworten ein günstigeres eigenes Modell. Was sonst ein Vermögen an API-Gebühren kostet, lässt sich so skalieren, und jemand anderes zahlt die Rechnung. Fairerweise hat OpenCode nicht im Detail erklärt, wie der Einbruch und der Distillation-Angriff zusammenhängen oder ob dahinter organisierte Kriminalität oder ein Schwarzmarkt steckt. Das wirtschaftliche Motiv liegt aber auf der Hand.</p>
+<p>Angreifer suchen dort nach Beute, wo die wertvollsten Dinge liegen und wo sich ein Leck leicht ausnutzen lässt. OpenCode hat nicht den ummauerten Garten und die hauseigene KI-Infrastruktur der großen Plattformen. Sein Wert ist die Plattform selbst, die Tausende Menschen verbindet und Zugang zu einer Reihe leistungsfähiger Modelle bietet. Ja, und sobald diese Keys auf einem Server gesammelt waren, wurde dieser Server zu einem sehr attraktiven Ziel.</p>
+<p>OpenCode lässt sich nicht als Einzelfall betrachten. Wenige Tage später erlebte PHP seinen eigenen Weckruf: PHP2Shell, zwei Schwachstellen, die es Angreifern erlauben, Server ohne Anmeldung zu übernehmen, und die Versionen betreffen, die mehr als ein Jahrzehnt zurückreichen. Der Mechanismus ist ein anderer, das Muster ist dasselbe. Eine einzige offene Komponente steckt unter Millionen von Servern, das unterfinanzierte PHP-Entwicklungsteam trägt eine enorme Verantwortung, und alte Versionen laufen weiter an Orten, an denen sie niemand mehr überprüfen kann. Open Source ist nicht deshalb eine attraktive Beute, weil es schwächer wäre, sondern weil es <em>überall</em> steckt und weil so viel davon auf so wenigen Schultern ruht.</p>
+<h2 id="was-ich-daraus-mitnehme">Was ich daraus mitnehme</h2>
+<p>Das könnte bedeuten, dass wir nach mehr Local-first-Strategien suchen sollten, und ich gehöre zu dieser Gruppe. Aber <strong>local-first heißt nicht automatisch sicher.</strong> Der eigentliche Haken an dieser Geschichte ist, dass sie die Verantwortung zu mir verlagert. Im Folgenden einige vorläufige Gedanken dazu, was ich aus dem Vorfall lernen kann. Ich habe sie gemeinsam mit Claude entwickelt, um mein Wissen als nicht-technische Person zu erweitern, die sich um Datensicherheit sorgt.</p>
+<p><strong>1. Eine Inventur meiner Keys machen</strong></p>
+<ul>
+<li>Eine einfache Tabelle mit diesen Spalten anlegen: <em>Key-Name, Anbieter, Speicherort, nutzendes Tool, erstellt am, Ausgabenlimit</em>.</li>
+<li>Die naheliegenden Orte durchgehen: Editor-Einstellungen, Konfigurationsdateien von Agenten, <code>.env</code>-Dateien, Shell-Profile (<code>.zshrc</code>, <code>.bashrc</code>), Browser-Erweiterungen und Web-Tools, bei denen ich mich angemeldet habe.</li>
+<li>Meine Projektordner und Repos mit einem Secret-Scanner wie <em>gitleaks</em> oder <em>trufflehog</em> durchsuchen, um Keys zu finden, die ich zu verstecken vergessen habe.</li>
+<li>Jeden Key löschen, den ich nicht erklären kann.</li>
+<li>✅ Erledigt, wenn: jeder aktive Key eine Zeile in der Tabelle hat und die Tabelle keine Unbekannten enthält.</li>
+</ul>
+<p><strong>2. Keys lokal und aus gemeinsamen Orten heraushalten</strong></p>
+<ul>
+<li>Vorsicht, bevor ich einen Key in einen Webdienst eingebe, und fragen: <em>Funktioniert dieses Tool auch mit einer lokalen Konfiguration?</em> Wenn ja, diese nutzen.</li>
+<li>Keys in einem Passwortmanager oder im System-Schlüsselbund speichern, nicht in Klartext-Notizen auf meinem Rechner.</li>
+<li><code>.env</code> in jedem Projekt in die <code>.gitignore</code> aufnehmen und Keys nie in Chats, Issues, Formulare oder Screenshots einfügen.</li>
+<li>Wenn ein Key jemals in einem Repo oder Chat aufgetaucht ist, ihn widerrufen, auch wenn ich die Nachricht gelöscht habe.</li>
+<li>✅ Erledigt, wenn: kein Key von mir auf einem Server eines Dritten liegt, es sei denn, ich brauche ihn dort.</li>
+</ul>
+<p><strong>3. Altsysteme endgültig abschalten</strong></p>
+<ul>
+<li>Alles auflisten, was ich je eingerichtet habe: VPS-Instanzen, Testumgebungen, alte Domains, Cloud-Projekte, Testkonten.</li>
+<li>Für jedes entscheiden: <em>behalten und pflegen</em> oder <em>löschen</em>. „Später” ist keine Option.</li>
+<li>Beim Löschen: Keys widerrufen, Daten löschen, das Konto schließen und DNS-Einträge entfernen.</li>
+<li>Mir eine Erinnerung im Kalender setzen, diese Prüfung einmal im Jahr zu wiederholen.</li>
+<li>✅ Erledigt, wenn: alles, was noch läuft, einen Grund zum Laufen hat und jemanden (mich), der sich darum kümmert.</li>
+</ul>
+<p><strong>4. Den Schaden durch Limits begrenzen</strong></p>
+<ul>
+<li>Die Abrechnungseinstellungen jedes genutzten KI-Anbieters öffnen und auf Prepaid-Guthaben umstellen oder, wo angeboten, ein hartes Ausgabenlimit setzen.</li>
+<li>Nutzungswarnungen bei 50 % und 80 % meiner üblichen Ausgaben einrichten.</li>
+<li>Das Limit mit der Frage festlegen: <em>Was bin ich bereit zu verlieren, wenn dieser Key heute Nacht abfließt?</em></li>
+<li>✅ Erledigt, wenn: kein Key von mir an eine unbegrenzte Abrechnung gekoppelt ist.</li>
+</ul>
+<p><strong>5. Meinen roten Knopf bauen, bevor ich ihn brauche</strong></p>
+<ul>
+<li>Eine einseitige Notiz im Passwortmanager anlegen, die jeden Anbieter mit einem direkten Link zu dessen Seite zum Widerrufen von Keys aufführt.</li>
+<li>Aufschreiben, wie ich laufende Agenten stoppe: welche Prozesse, welche Server, welche geplanten Aufgaben.</li>
+<li>Einen Testlauf machen: einen Key widerrufen, ersetzen und die Zeit stoppen.</li>
+<li>✅ Erledigt, wenn: ich jeden Key in unter fünf Minuten widerrufen kann, auch vom Handy aus.</li>
+</ul>
+<p><strong>6. Einen Key pro Aufgabe und mehr als einen Anbieter nutzen</strong></p>
+<ul>
+<li>Für jedes Tool und Projekt einen eigenen Key erstellen und so benennen, dass ich ihn erkenne (z. B. <code>opencode-laptop-blog</code>).</li>
+<li>Sicherstellen, dass ich mindestens einen alternativen Anbieter oder ein lokales Modell eingerichtet habe, damit ein widerrufener Key nicht meine gesamte Arbeit lahmlegt.</li>
+<li>✅ Erledigt, wenn: das Widerrufen eines einzelnen Keys nur eine einzige Sache lahmlegt.</li>
+</ul>
+<p><strong>7. Agenten nur den nötigen Zugriff geben</strong></p>
+<ul>
+<li>Vor der Installation eines Agenten prüfen, worauf er zugreifen kann: Dateien, Terminal, Netzwerk, Zugangsdaten.</li>
+<li>Agenten in einem Projektordner laufen lassen, nicht im Home-Verzeichnis, und die Rückfragen zu Berechtigungen nutzen, statt sie abzuschalten.</li>
+<li>Agenten, Plugins und Erweiterungen entfernen, die ich nicht mehr verwende.</li>
+<li>✅ Erledigt, wenn: ich jemand anderem erklären könnte, was jeder Agent auf meinem Rechner darf.</li>
+</ul>
+<p><strong>8. Patchen, was ich betreibe</strong></p>
+<ul>
+<li>Die Open-Source-Software auflisten, die offen erreichbar auf meinen Servern läuft (PHP, CMS, Plugins, Bibliotheken).</li>
+<li>Sicherheitsmeldungen zu jeder Komponente abonnieren oder automatische Sicherheitsupdates aktivieren.</li>
+<li>Versionen ersetzen, die keine Updates mehr erhalten, statt zu hoffen, dass sie niemand bemerkt.</li>
+<li>✅ Erledigt, wenn: nichts, was ich betreibe, auf einer nicht mehr unterstützten Version läuft.</li>
+</ul>
+<hr />
+<h2 id="samstagmorgen-ein-paar-wochen-später">Samstagmorgen, ein paar Wochen später</h2>
+<p>Zurück zu diesem Samstagmorgen. Derselbe Kaffee, dieselbe ruhige Küche, und das Handy summt einmal.</p>
+<p>Diesmal steht dort: <em>„Ihr Key für Projekt X hat sein Prepaid-Limit von 10 Euro (oder das 5-Stunden-Limit Ihres Abonnements) erreicht und wird nun pausiert.”</em></p>
+<p>Vielleicht ist das ein Agent, den ich vergessen habe zu stoppen. Vielleicht ist es etwas Schlimmeres. So oder so: Der Key ist begrenzt, er ist nur einer von mehreren, und ich weiß genau, wo ich ihn widerrufen kann. Ich trinke erst meinen Kaffee aus und erledige den Rest später.</p>
+<p>Sicherheit heißt nicht, jedes kleine Loch zu schließen. Sie heißt, dass der Schaden klein bleibt, wenn eines offen ist, und dass ich weiß, wo meine Keys sind, auch die, die ich in einer alten Schublade vergessen habe.</p>
+<footer class="note-footer"><small>2026-12-20 &middot; geändert 2026-12-20 &middot; v01</small></footer>
+<script src="../sidenotes.js"></script>
+<script src="../mermaid-init.js"></script>
+</body>
+</html>
