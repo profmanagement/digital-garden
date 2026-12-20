@@ -1,9 +1,15 @@
 /* Hyo Plugin — Obsidian theme-aware styles */
 
-/* Hide Obsidian's native view header — the plugin has its own tab bar */
-.workspace-leaf-content[data-type="hyo-plugin-view"] .view-header {
-  display: none !important;
+/* Hide Obsidian's native view header — the plugin has its own tab bar.
+   Specific enough to beat every core .view-header rule (.is-phone.is-hidden-nav
+   is the strongest) on specificity alone. */
+body .workspace-leaf-content[data-type="hyo-plugin-view"] > .view-header.view-header {
+  display: none;
 }
+
+/* Where Hyo has to beat Obsidian's own button styles (button:not(.clickable-icon),
+   .mobile-tap, .is-tablet …), its rules repeat their class (.hyo-x.hyo-x) to
+   win on specificity alone. */
 
 .hyo-plugin {
   height: 100%;
@@ -295,6 +301,61 @@
   user-select: text;
 }
 
+/* Notes above the message box: the Mac out of reach (phone), or the
+   conversation closed on the other device while there's text in the box. */
+.hyo-mac-away,
+.hyo-closed-elsewhere {
+  margin: 0 12px 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-m);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.hyo-mac-away { border-left: 3px solid var(--color-yellow, #d8a13a); }
+
+/* Earlier messages, loaded a page at a time as the phone scrolls up. */
+.hyo-older { display: flex; justify-content: center; padding: 6px 0 12px; }
+.hyo-older-loading { display: inline-flex; align-items: center; gap: 8px; color: var(--text-faint); font-size: 12.5px; }
+.hyo-plugin button.hyo-older-btn {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  height: auto;
+  cursor: pointer;
+}
+
+/* A message waiting for the reply under way (sent here or on another device). */
+.hyo-message-user.is-queued .hyo-message-content { opacity: .7; }
+.hyo-message-queued {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--text-faint);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+/* "Send now": the waiting message goes into the reply under way. Same small
+   pill as "Load earlier messages". */
+.hyo-plugin button.hyo-queued-send-now {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: var(--background-secondary);
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  padding: 2px 10px;
+  height: auto;
+  cursor: pointer;
+}
+.hyo-plugin button.hyo-queued-send-now:hover { color: var(--text-normal); }
+
 .hyo-message-assistant .hyo-message-content {
   padding: 4px 0;
   font-size: 14px;
@@ -486,23 +547,23 @@
   background: var(--background-modifier-hover);
 }
 
-.hyo-permission-deny {
-  color: var(--text-error) !important;
+.hyo-permission-deny.hyo-permission-deny {
+  color: var(--text-error);
 }
 
-.hyo-permission-allow {
-  background: var(--interactive-accent) !important;
-  color: var(--text-on-accent) !important;
-  border-color: var(--interactive-accent) !important;
+.hyo-permission-allow.hyo-permission-allow {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
 }
 
-.hyo-permission-allow:hover {
-  background: var(--interactive-accent-hover) !important;
+.hyo-permission-allow.hyo-permission-allow:hover {
+  background: var(--interactive-accent-hover);
 }
 
-.hyo-permission-allow-always {
-  color: var(--text-muted) !important;
-  font-size: 11px !important;
+.hyo-permission-allow-always.hyo-permission-allow-always {
+  color: var(--text-muted);
+  font-size: 11px;
 }
 
 /* Ask question */
@@ -791,14 +852,14 @@ button.hyo-ask-send:disabled {
   background: var(--background-modifier-hover);
 }
 
-.hyo-plan-review-approve {
-  background: var(--interactive-accent) !important;
-  color: var(--text-on-accent) !important;
-  border-color: var(--interactive-accent) !important;
+.hyo-plan-review-approve.hyo-plan-review-approve {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
 }
 
-.hyo-plan-review-approve:hover {
-  background: var(--interactive-accent-hover) !important;
+.hyo-plan-review-approve.hyo-plan-review-approve:hover {
+  background: var(--interactive-accent-hover);
 }
 
 /* Streaming state */
@@ -919,11 +980,11 @@ button.hyo-ask-send:disabled {
   color: var(--text-accent);
 }
 
-.hyo-attachment-remove {
+.hyo-attachment-remove.hyo-attachment-remove {
   font-size: 14px;
   line-height: 1;
   color: var(--text-faint);
-  padding: 0 2px !important;
+  padding: 0 2px;
   cursor: pointer;
 }
 
@@ -964,13 +1025,13 @@ button.hyo-ask-send:disabled {
   z-index: 100;
 }
 
-.hyo-attach-popup-item {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
+.hyo-attach-popup-item.hyo-attach-popup-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 8px;
   width: 100%;
-  padding: 7px 10px !important;
+  padding: 7px 10px;
   border-radius: var(--radius-s);
   font-size: 13px;
   color: var(--text-normal);
@@ -1012,13 +1073,13 @@ button.hyo-ask-send:disabled {
   color: var(--text-faint);
 }
 
-.hyo-send-btn {
+.hyo-send-btn.hyo-send-btn {
   width: 36px;
   height: 36px;
-  border-radius: 50% !important;
-  background: var(--interactive-accent) !important;
-  color: var(--text-on-accent) !important;
-  padding: 0 !important;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1026,8 +1087,8 @@ button.hyo-ask-send:disabled {
   transition: background 0.15s, transform 0.1s;
 }
 
-.hyo-send-btn:hover {
-  background: var(--interactive-accent-hover) !important;
+.hyo-send-btn.hyo-send-btn:hover {
+  background: var(--interactive-accent-hover);
 }
 
 .hyo-send-btn:active {
@@ -1035,208 +1096,325 @@ button.hyo-ask-send:disabled {
 }
 
 /* Stop button — red */
-.hyo-send-btn.hyo-stop {
-  background: var(--text-error) !important;
+.hyo-send-btn.hyo-stop.hyo-stop {
+  background: var(--text-error);
 }
 
-.hyo-send-btn.hyo-stop:hover {
-  background: #b55555 !important;
+.hyo-send-btn.hyo-stop.hyo-stop:hover {
+  background: #b55555;
 }
 
-/* Tab bar — acts as header, combines tabs + actions */
-.hyo-tabs {
+/* ── Conversation bar + panel ─────────────────────────────────────────────
+   The bar is one button for the conversation you're in (status dot, title,
+   how many are open, chevron) with New conversation beside it. The button
+   opens a panel over the view with two sides: Open (the conversations in
+   play) and History (everything else). Shared by desktop, where the bar caps
+   the view and the panel drops from the top, and the phone, where the bar
+   sits above the input and the panel is a bottom sheet (.is-mobile, below).
+   Nothing here appears or disappears on :hover: on iOS the first tap on
+   anything that reveals content on hover is spent as a hover. */
+.hyo-cs-bar {
   display: flex;
   flex: 0 0 auto;
-  align-items: flex-end;
-  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 8px 7px 10px;
   background: var(--background-secondary);
   border-bottom: 1px solid var(--background-modifier-border);
-  padding: 6px 8px 0 8px;
-  gap: 8px;
 }
-
-/* Left side — scrollable tabs */
-.hyo-tabs-left {
-  display: flex;
+.hyo-plugin .hyo-chat-panel button.hyo-cs-current.hyo-cs-current {
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  gap: 2px;
-}
-
-.hyo-tabs-left::-webkit-scrollbar {
-  height: 0;
-}
-
-/* Right side — action buttons */
-.hyo-tabs-actions {
+  height: 34px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-  padding-bottom: 6px;
-}
-
-/* Action button styling */
-.hyo-action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  color: var(--text-muted);
-  background: transparent;
-  border-radius: var(--radius-s);
-  transition: all 0.1s;
-}
-
-.hyo-action-btn:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-
-/* Individual tab */
-.hyo-tab {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex: 0 0 auto;
-  max-width: 200px;
-  padding: 6px 8px;
-  border-radius: 6px 6px 0 0;
-  cursor: pointer;
-  color: var(--text-muted);
-  font-size: 12px;
-  white-space: nowrap;
-  user-select: none;
-  transition: color 0.1s;
-}
-
-/* Drag to reorder — the tab being carried fades, and a caret marks the slot
-   it will drop into. */
-.hyo-tab-dragging {
-  opacity: 0.4;
-}
-
-.hyo-tab-drop-before::before,
-.hyo-tab-drop-after::after {
-  content: "";
-  position: absolute;
-  top: 4px;
-  bottom: 4px;
-  width: 2px;
-  border-radius: 1px;
-  background: var(--interactive-accent);
-  pointer-events: none;
-}
-
-.hyo-tab-drop-before::before {
-  left: -2px;
-}
-
-.hyo-tab-drop-after::after {
-  right: -2px;
-}
-
-.hyo-tab:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-
-.hyo-tab-active {
-  color: var(--text-normal);
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  border-radius: 10px;
   background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-normal);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
 }
-
-.hyo-tab-active:hover {
-  background: var(--background-primary);
-}
-
-/* Tab title */
-.hyo-tab-title {
+.hyo-cs-current-title {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
-  min-width: 0;
+  white-space: nowrap;
 }
+.hyo-cs-count {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 7px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.hyo-cs-count .hyo-cs-dot { width: 6px; height: 6px; }
+.hyo-cs-chevron { flex: none; display: inline-flex; color: var(--text-muted); }
 
-/* Close button — always reserves space, visible on hover/active */
-.hyo-tab-close {
-  flex-shrink: 0;
+/* Status dots: working pulses green, waiting on you is red, otherwise hollow. */
+.hyo-cs-dot {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.hyo-cs-dot-working {
+  background: var(--color-green, #4bb377);
+  animation: hyo-cs-pulse 1.6s ease-in-out infinite;
+}
+.hyo-cs-dot-waiting { background: #D64B3F; }
+/* A reply you haven't read (read-state.ts): solid and still, in the accent colour. */
+.hyo-cs-dot-unread { background: var(--interactive-accent); }
+.hyo-cs-meta-unread { color: var(--text-normal); }
+.hyo-cs-dot-idle {
+  background: transparent;
+  border: 1.5px solid var(--background-modifier-border-hover, var(--text-faint));
+}
+@keyframes hyo-cs-pulse { 50% { transform: scale(.6); opacity: .6; } }
+
+.hyo-plugin .hyo-chat-panel button.hyo-cs-iconbtn.hyo-cs-iconbtn {
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  font-size: 14px;
-  line-height: 1;
-  color: var(--text-muted) !important;
-  opacity: 0;
-  transition: opacity 0.1s;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text-muted);
+}
+/* On an iPad Obsidian pads bare buttons until a flex-shrunk icon collapses to
+   0px wide (measured svg:0x15). A floor the icon can't shrink past holds it. */
+.hyo-cs-bar.hyo-cs-bar button svg,
+.hyo-cs-sheet.hyo-cs-sheet button svg,
+.hyo-cs-sheet .hyo-ts-search-field.hyo-ts-search-field svg {
+  flex: 0 0 auto;
+  min-width: 14px;
+  min-height: 14px;
 }
 
-.hyo-tab-close:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
+/* The panel: a scrim over the whole view and a sheet from the bar's edge. */
+.hyo-cs-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
 }
-
-.hyo-tab:hover .hyo-tab-close,
-.hyo-tab-active .hyo-tab-close {
-  opacity: 1;
+.hyo-cs-overlay-bottom { justify-content: flex-end; }
+.hyo-cs-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 24, 20, .28);
+  animation: hyo-cs-fade-in .2s ease-out;
 }
-
-/* Working — Claude is running. Green "go" dot with a calm scale pulse: alive,
-   but ambient (this is the constant background state, so it stays gentle). */
-.hyo-tab-dot {
-  width: 5px;
+.theme-dark .hyo-cs-scrim { background: rgba(0, 0, 0, .45); }
+.hyo-cs-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(100% - 40px);
+  background: var(--background-primary);
+  border-radius: 0 0 16px 16px;
+  padding-top: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, .14);
+  animation: hyo-cs-drop-in .24s cubic-bezier(.2, .8, .2, 1);
+}
+.hyo-cs-sheet-history { height: calc(100% - 24px); max-height: calc(100% - 24px); }
+/* Desktop Open: as tall as it needs, up to as tall as History, so it shows
+   as many rows as fit; past that the list scrolls and New stays below it. */
+.hyo-cs-sheet-open { max-height: calc(100% - 24px); }
+.hyo-cs-overlay-bottom .hyo-cs-sheet {
+  border-radius: 22px 22px 0 0;
+  padding-top: 0;
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, .12);
+  animation: hyo-cs-rise-in .3s cubic-bezier(.2, .8, .2, 1);
+}
+/* Phone: Open is as tall as History (a size the sheet has, not one it
+   works out from its rows: WebKit squeezed a content-sized sheet down to
+   about three rows). The list scrolls inside; New stays at the bottom. */
+.hyo-cs-overlay-bottom .hyo-cs-sheet-open { height: 92%; max-height: 92%; }
+.hyo-cs-overlay-bottom .hyo-cs-sheet-history { height: 92%; max-height: 92%; }
+.hyo-cs-closing .hyo-cs-scrim { animation: hyo-cs-fade-out .18s ease-in forwards; }
+.hyo-cs-closing .hyo-cs-sheet { animation: hyo-cs-drop-out .18s ease-in forwards; }
+.hyo-cs-overlay-bottom.hyo-cs-closing .hyo-cs-sheet { animation: hyo-cs-rise-out .18s ease-in forwards; }
+@keyframes hyo-cs-fade-in { from { opacity: 0; } }
+@keyframes hyo-cs-fade-out { to { opacity: 0; } }
+@keyframes hyo-cs-drop-in { from { transform: translateY(-100%); } }
+@keyframes hyo-cs-drop-out { to { transform: translateY(-100%); } }
+@keyframes hyo-cs-rise-in { from { transform: translateY(100%); } }
+@keyframes hyo-cs-rise-out { to { transform: translateY(100%); } }
+.hyo-cs-grab {
+  flex: none;
+  width: 38px;
   height: 5px;
-  border-radius: 50%;
-  background: var(--color-green, #4bb377);
-  flex-shrink: 0;
-  animation: hyo-dot-working-pulse 1.5s ease-in-out infinite;
+  margin: 8px auto 10px;
+  border-radius: 3px;
+  background: var(--background-modifier-border-hover, var(--background-modifier-border));
 }
 
-@keyframes hyo-dot-working-pulse {
-  0%, 100% { transform: scale(1);    opacity: 0.55; }
-  50%      { transform: scale(1.15); opacity: 1; }
+/* Open | History, and Done. */
+.hyo-cs-seg-row {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 10px;
 }
-
-/* Waiting on you — Claude is blocked awaiting a permission, answer, or plan
-   approval. Warm peach "your turn" colour + an assertive scale-and-glow pulse
-   that pulls the eye from another tab, unlike the calm green working dot. */
-.hyo-tab-dot-waiting {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #f0a875;
-  animation: hyo-dot-waiting-pulse 1.1s ease-in-out infinite;
+.hyo-cs-seg {
+  flex: 1;
+  display: flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: var(--background-secondary);
 }
-
-@keyframes hyo-dot-waiting-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 2px rgba(240, 168, 117, 0.4);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.25);
-    box-shadow: 0 0 0 6px rgba(240, 168, 117, 0);
-    opacity: 1;
-  }
+.hyo-plugin .hyo-chat-panel button.hyo-cs-seg-btn.hyo-cs-seg-btn {
+  flex: 1;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background .15s, color .15s;
 }
-
-.hyo-tab-rename-input {
-  width: 100px;
-  padding: 2px 6px;
-  font-size: 12px;
-  border: 1px solid var(--interactive-accent);
-  border-radius: var(--radius-s);
+.hyo-plugin .hyo-chat-panel button.hyo-cs-seg-btn.is-on {
   background: var(--background-primary);
   color: var(--text-normal);
+  box-shadow: 0 1px 3px rgba(40, 30, 20, .12);
+}
+.hyo-cs-n {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.hyo-cs-n-red { background: #D64B3F; color: #fff; }
+.hyo-plugin .hyo-chat-panel button.hyo-cs-done.hyo-cs-done {
+  flex: none;
+  height: 36px;
+  padding: 0 4px;
+  color: var(--interactive-accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* The Open side. */
+.hyo-cs-view { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+.hyo-cs-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.hyo-cs-row-wrap { position: relative; overflow: hidden; }
+.hyo-cs-row-del {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 22px;
+  background: #D64B3F;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.hyo-cs-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 6px 10px 14px;
+  background: var(--background-primary);
+  cursor: pointer;
+}
+.hyo-cs-row.can-swipe { touch-action: pan-y; }
+.hyo-cs-row.is-settling { transition: transform .18s ease-out; }
+.hyo-cs-row.is-active { background: color-mix(in srgb, var(--interactive-accent) 9%, var(--background-primary)); }
+.hyo-cs-row-dot { flex: none; display: flex; justify-content: center; width: 8px; padding-top: 6px; }
+.hyo-cs-row-body { flex: 1; min-width: 0; }
+.hyo-cs-row-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-normal);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.hyo-cs-row-peek {
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.hyo-cs-row-meta { margin-top: 3px; color: var(--text-faint); font-size: 11px; }
+.hyo-cs-meta-waiting { color: #D64B3F; font-weight: 700; }
+.hyo-cs-meta-working { color: var(--color-green, #4bb377); font-weight: 700; }
+.hyo-cs-row-actions { flex: none; display: flex; align-items: center; align-self: center; }
+.hyo-plugin .hyo-chat-panel button.hyo-cs-row-btn { width: 32px; height: 36px; color: var(--text-faint); }
+/* Pinned: the filled pin, in the accent, where the close button would be. */
+.hyo-plugin .hyo-chat-panel button.hyo-cs-pin.is-on { color: var(--interactive-accent); }
+/* Obsidian styles every text input; the rename box draws its own. */
+.hyo-cs-row input.hyo-cs-rename-input,
+.hyo-cs-row input.hyo-cs-rename-input:focus {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid var(--interactive-accent);
+  border-radius: 6px;
+  background: var(--background-primary-alt);
+  box-shadow: none;
   outline: none;
+  color: var(--text-normal);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.hyo-cs-foot {
+  flex: none;
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+.hyo-plugin .hyo-chat-panel button.hyo-cs-newbtn.hyo-cs-newbtn {
+  width: 100%;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent, #fff);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* The History side sits in the sheet: search on the sheet, cards on cream. */
+.hyo-cs-sheet .hyo-ts-screen { background: var(--background-primary); }
+.hyo-cs-sheet .hyo-ts-search { padding: 0 12px 8px; background: var(--background-primary); }
+.hyo-cs-sheet .hyo-ts-list { background: var(--background-primary-alt); }
+
+@media (hover: hover) {
+  .hyo-plugin .hyo-chat-panel button.hyo-cs-current:hover { border-color: var(--background-modifier-border-hover); }
+  .hyo-plugin .hyo-chat-panel button.hyo-cs-iconbtn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+  .hyo-cs-row:hover { background: var(--background-modifier-hover); }
+  .hyo-cs-row.is-active:hover { background: color-mix(in srgb, var(--interactive-accent) 13%, var(--background-primary)); }
+  .hyo-plugin .hyo-chat-panel button.hyo-cs-newbtn:hover { background: var(--interactive-accent-hover); }
 }
 
 /* Session dropdown */
@@ -1310,13 +1488,13 @@ button.hyo-ask-send:disabled {
   padding-top: 0;
 }
 
-.hyo-session-dropdown-item {
+.hyo-session-dropdown-item.hyo-session-dropdown-item {
   display: block;
   width: 100%;
-  padding: 6px 14px !important;
-  color: var(--text-normal) !important;
+  padding: 6px 14px;
+  color: var(--text-normal);
   font-size: 13px;
-  text-align: left !important;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2097,143 +2275,32 @@ button.hyo-ask-send:disabled {
   align-self: flex-start;
 }
 
+.hyo-claude-signin-code {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hyo-claude-signin-code-row {
+  display: flex;
+  gap: 6px;
+}
+
+.hyo-claude-signin-code-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-monospace);
+}
+
 .hyo-claude-update-button:disabled,
 .hyo-recover-button:disabled {
   opacity: 0.6;
   cursor: default;
 }
 
-/* ======================= Voice Mode ======================= */
-
-/* Status bar voice toggle */
-.hyo-voice-toggle {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  color: var(--text-muted);
-  background: transparent;
-  border-radius: var(--radius-s);
-  font-size: 12px;
-  transition: all 0.1s;
-  cursor: pointer;
-}
-
-.hyo-voice-toggle:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-
-.hyo-voice-toggle.active {
-  color: var(--interactive-accent);
-  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
-}
-
-.hyo-voice-toggle.disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.hyo-voice-toggle.disabled:hover {
-  background: transparent;
-  color: var(--text-muted);
-}
-
-/* Voice controls — replaces the text input when voice mode is active */
-.hyo-voice-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-}
-
-/* Mic / record button — big, coloured, obvious CTA */
-.hyo-voice-record-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  border: none;
-  border-radius: 50%;
-  background-color: var(--interactive-accent);
-  color: var(--text-on-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.15s;
-  flex-shrink: 0;
-  padding: 0;
-  margin: 0;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--interactive-accent) 30%, transparent);
-}
-
-.hyo-voice-record-btn:hover {
-  filter: brightness(1.1);
-  background-color: var(--interactive-accent);
-}
-
-.hyo-voice-record-btn.recording {
-  background: var(--text-error);
-  color: white;
-  animation: hyo-voice-pulse 1.5s ease-in-out infinite;
-}
-
-.hyo-voice-record-btn.disabled {
-  opacity: 0.5;
-  cursor: default;
-  filter: none;
-}
-
 @keyframes hyo-voice-pulse {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--text-error) 40%, transparent); }
   50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--text-error) 0%, transparent); }
-}
-
-/* Status label */
-.hyo-voice-status-label {
-  font-size: 13px;
-  color: var(--text-muted);
-  flex: 1;
-}
-
-/* Playback controls */
-.hyo-voice-playback {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.hyo-voice-ctrl-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
-  border-radius: var(--radius-s);
-  color: var(--text-muted);
-  background: var(--background-modifier-border);
-  cursor: pointer;
-  transition: all 0.1s;
-}
-
-.hyo-voice-ctrl-btn:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-border-hover);
-}
-
-.hyo-voice-ctrl-btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.hyo-voice-speed-btn {
-  min-width: 40px;
-  padding: 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  font-family: var(--font-monospace);
 }
 
 /* ── Release card ─────────────────────────────────────────────────────────
@@ -2416,391 +2483,10 @@ button.hyo-ask-send:disabled {
   color: var(--text-normal);
 }
 
-/* --- Voice "on screen" card (inline in the transcript) --- */
-/* Chad's [SCREEN] detail renders as an Obsidian callout of type "screen" — a
-   clean prepared-to-read card that lives in the conversation, so it persists
-   and can't be lost on a stray dismiss. */
-.callout[data-callout="screen"] {
-  --callout-color: var(--interactive-accent-rgb, 110, 84, 232);
-  border: 1px solid color-mix(in srgb, var(--interactive-accent) 30%, transparent);
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--interactive-accent) 6%, var(--background-primary));
-  margin: 10px 0;
-  padding: 6px 14px 10px;
-}
-
-.callout[data-callout="screen"] .callout-title {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--interactive-accent);
-  padding: 4px 0 6px;
-  gap: 6px;
-}
-
-.callout[data-callout="screen"] .callout-icon {
-  display: none;
-}
-
-.callout[data-callout="screen"] .callout-content > :first-child {
-  margin-top: 0;
-}
-.callout[data-callout="screen"] .callout-content > :last-child {
-  margin-bottom: 0;
-}
-
-/* ===================== Voice View ===================== */
-/* The voice-first surface: Blob centre stage, colour = state, transcript on a
-   toggle, on-screen detail as a frosted overlay, permission asks in-view.
-   Ported from the approved mockup (chad/assets/hyo-voice-view-mockup.html). */
-.hyo-voiceview {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  overflow: hidden;
-}
-.hyo-vv-stage {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding: 20px;
-}
-
-/* --- the Blob --- */
-.hyo-blob {
-  width: 160px;
-  height: 160px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hyo-blob-core {
-  width: 96px;
-  height: 96px;
-  border-radius: 56% 44% 60% 40% / 48% 62% 38% 52%;
-  background: #b9c1cd;
-  transition: background 0.4s, width 0.4s, height 0.4s;
-  animation: hyo-blob-morph 7s ease-in-out infinite;
-}
-@keyframes hyo-blob-morph {
-  0%, 100% { border-radius: 56% 44% 60% 40% / 48% 62% 38% 52%; }
-  50% { border-radius: 44% 56% 46% 54% / 60% 42% 58% 40%; }
-}
-.hyo-blob-glow {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  filter: blur(36px);
-  opacity: 0.28;
-  background: #b9c1cd;
-  z-index: 0;
-  transition: background 0.4s, opacity 0.4s;
-}
-.hyo-blob-core { position: relative; z-index: 1; }
-.hyo-blob-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  opacity: 0;
-  z-index: 0;
-}
-/* state colours */
-.hyo-blob.idle .hyo-blob-core { width: 74px; height: 74px; background: #b9c1cd; border-radius: 50%; animation-play-state: paused; }
-.hyo-blob.idle .hyo-blob-glow { background: #b9c1cd; opacity: 0.22; }
-.hyo-blob.listening .hyo-blob-core { background: #3b6ef5; animation-duration: 4s; }
-.hyo-blob.listening .hyo-blob-glow { background: #3b6ef5; opacity: 0.42; }
-.hyo-blob.listening .hyo-blob-ring { color: #3b6ef5; animation: hyo-blob-ring 2.2s ease-out infinite; }
-.hyo-blob.thinking .hyo-blob-core { background: #7b5ce6; animation-duration: 2.6s; }
-.hyo-blob.thinking .hyo-blob-glow { background: #7b5ce6; opacity: 0.42; }
-.hyo-blob.speaking .hyo-blob-core { background: #e0932f; width: 120px; height: 120px; animation-duration: 1.7s; }
-.hyo-blob.speaking .hyo-blob-glow { background: #e0932f; opacity: 0.5; }
-.hyo-blob.speaking .hyo-blob-ring { color: #e0932f; animation: hyo-blob-ring 1.8s ease-out infinite; }
-@keyframes hyo-blob-ring {
-  0% { width: 150px; height: 150px; opacity: 0.32; }
-  100% { width: 214px; height: 214px; opacity: 0; }
-}
-
-/* --- live call (GPT-Live): two colours, sized by the real audio level --- */
-.hyo-blob.live .hyo-blob-core {
-  width: 96px;
-  height: 96px;
-  background: #b9c1cd;
-  animation-duration: 6s;
-  transform: scale(calc(1 + var(--hyo-level, 0) * 0.45));
-  transition: background 0.35s, transform 0.09s ease-out;
-}
-.hyo-blob.live .hyo-blob-glow {
-  background: #b9c1cd;
-  opacity: calc(0.18 + var(--hyo-level, 0) * 0.4);
-  transition: background 0.35s, opacity 0.12s;
-}
-.hyo-blob.live.side-user .hyo-blob-core { background: #3b6ef5; animation-duration: 4s; }
-.hyo-blob.live.side-user .hyo-blob-glow { background: #3b6ef5; }
-.hyo-blob.live.side-agent .hyo-blob-core { background: #e0932f; animation-duration: 2.4s; }
-.hyo-blob.live.side-agent .hyo-blob-glow { background: #e0932f; }
-.hyo-blob.live.connecting .hyo-blob-core { background: #7b5ce6; animation-duration: 1.6s; }
-.hyo-blob.live.connecting .hyo-blob-glow { background: #7b5ce6; opacity: 0.4; }
-/* Connected and quiet: pale blue, so "on" never looks like "off". */
-.hyo-blob.live.on.side-none .hyo-blob-core { background: #a9bdf5; }
-.hyo-blob.live.on.side-none .hyo-blob-glow { background: #a9bdf5; opacity: 0.3; }
-.hyo-vv-working { font-size: 15px; font-weight: 500; color: var(--text-muted); margin-top: 10px; min-height: 1.2em; text-align: center; }
-
-/* A hand-off pointer and Claude's work on it (prose hidden — the voice said it). */
-.hyo-message-user.hyo-handoff .hyo-message-content { font-size: 12px; color: var(--text-faint); background: transparent; padding: 2px 0; }
-.hyo-message-assistant.hyo-handoff-reply .hyo-spoken-note { font-size: 11px; color: var(--text-faint); letter-spacing: 0.04em; text-transform: uppercase; margin: 2px 0 6px; }
-
-/* --- live call surface (GPT-Live): one immersive panel, top to bottom. The
-   theme's own background, with the Aurora colours glowing softly out from
-   behind the orb; the orb carries the colour. Stronger on dark themes, where
-   it reads quieter. The call's controls sit inside the surface, so none of
-   the chat chrome (input row, status bar) shows during a call. --- */
-.hyo-voiceview.live {
-  background:
-    radial-gradient(ellipse 62% 50% at 50% 44%, rgba(124, 58, 237, 0.13), transparent 70%),
-    radial-gradient(ellipse 46% 40% at 20% 22%, rgba(22, 196, 127, 0.1), transparent 70%),
-    radial-gradient(ellipse 46% 40% at 80% 78%, rgba(255, 2, 96, 0.09), transparent 70%),
-    var(--background-primary);
-}
-.theme-dark .hyo-voiceview.live {
-  background:
-    radial-gradient(ellipse 62% 50% at 50% 44%, rgba(124, 58, 237, 0.26), transparent 70%),
-    radial-gradient(ellipse 46% 40% at 20% 22%, rgba(22, 196, 127, 0.16), transparent 70%),
-    radial-gradient(ellipse 46% 40% at 80% 78%, rgba(255, 2, 96, 0.15), transparent 70%),
-    var(--background-primary);
-}
-.hyo-voiceview.live .hyo-vv-topbar button.hyo-vv-newbtn {
-  background: color-mix(in srgb, var(--text-normal) 5%, transparent);
-  border-color: color-mix(in srgb, var(--text-normal) 9%, transparent);
-  border-radius: 999px;
-  box-shadow: none;
-}
-.hyo-voiceview.live .hyo-vv-working {
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--text-faint);
-}
-.hyo-orb-wrap { display: flex; align-items: center; justify-content: center; transition: opacity 0.3s; }
-.hyo-orb-wrap.dim { opacity: 0.35; }
-
-/* The call's controls: transcript, mute, end. Transcript and mute are bare
-   icons with a thin stroke; end is the one solid button, in the theme's ink. */
-.hyo-voiceview.live .hyo-vv-controls.hyo-vv-livebar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 28px;
-  padding: 14px 16px 30px;
-  border: 0;
-  background: transparent;
-  position: relative;
-  z-index: 1;
-}
-.hyo-voiceview.live .hyo-vv-livebar button.hyo-vv-ctrl-btn {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: 0;
-  color: var(--text-muted);
-  cursor: pointer;
-  box-shadow: none;
-  transition: background 0.15s, color 0.15s;
-}
-.hyo-voiceview.live .hyo-vv-livebar button.hyo-vv-ctrl-btn svg {
-  width: 22px;
-  height: 22px;
-  stroke-width: 1.5;
-}
-.hyo-voiceview.live .hyo-vv-livebar button.hyo-vv-ctrl-btn:hover {
-  background: color-mix(in srgb, var(--text-normal) 7%, transparent);
-  color: var(--text-normal);
-}
-.hyo-voiceview.live .hyo-vv-livebar button.hyo-vv-ctrl-mute.muted {
-  background: color-mix(in srgb, #ff0260 10%, transparent);
-  color: #ff0260;
-}
-.hyo-voiceview.live .hyo-vv-livebar button.hyo-vv-ctrl-mute.muted svg { stroke-width: 1.8; }
-.hyo-voiceview.live .hyo-vv-livebar button.hyo-vv-ctrl-end {
-  background: var(--text-normal);
-  color: var(--background-primary);
-}
-.hyo-voiceview.live .hyo-vv-livebar button.hyo-vv-ctrl-end:hover {
-  background: color-mix(in srgb, var(--text-normal) 82%, var(--background-primary));
-  color: var(--background-primary);
-}
-
-/* Spoken turns from a live call, shown in the thread but never sent to Claude. */
-.hyo-voice-turn { position: relative; }
-.hyo-voice-turn::before {
-  content: "voice";
-  position: absolute;
-  top: 2px;
-  right: 8px;
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  pointer-events: none;
-}
-
-/* --- status text --- */
-.hyo-vv-status { text-align: center; }
-.hyo-vv-state { font-size: 17px; font-weight: 600; color: var(--text-muted); }
-.hyo-vv-doing { font-size: 13px; color: var(--text-muted); margin-top: 3px; min-height: 1.2em; }
-.hyo-vv-status.listening .hyo-vv-state { color: #3b6ef5; }
-.hyo-vv-status.thinking .hyo-vv-state { color: #7b5ce6; }
-.hyo-vv-status.speaking .hyo-vv-state { color: #e0932f; }
-
-/* --- frosted on-screen overlay --- */
-.hyo-vv-overlay {
-  position: absolute;
-  inset: 14px 14px 14px 14px;
-  background: color-mix(in srgb, var(--background-primary) 72%, transparent);
-  backdrop-filter: blur(20px) saturate(1.1);
-  -webkit-backdrop-filter: blur(20px) saturate(1.1);
-  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 70%, transparent);
-  border-radius: 16px;
-  box-shadow: 0 16px 50px var(--background-modifier-box-shadow);
-  padding: 12px 16px 16px;
-  overflow: auto;
-  z-index: 5;
-  animation: hyo-vv-overlay-in 0.2s ease-out;
-}
-@keyframes hyo-vv-overlay-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hyo-vv-overlay-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  position: sticky;
-  top: 0;
-}
-.hyo-vv-overlay-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #c2892f;
-}
-.hyo-vv-overlay-close {
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 14px;
-  padding: 2px 5px;
-  border-radius: 5px;
-}
-.hyo-vv-overlay-close:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
-.hyo-vv-overlay-card + .hyo-vv-overlay-card {
-  margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--background-modifier-border);
-}
-.hyo-vv-overlay-card > :first-child { margin-top: 0; }
-.hyo-vv-overlay-card > :last-child { margin-bottom: 0; }
-
-/* --- in-view permission prompt --- */
-.hyo-vv-perm {
-  position: absolute;
-  left: 16px; right: 16px; bottom: 16px;
-  background: var(--background-primary);
-  border: 1px solid color-mix(in srgb, #e0932f 45%, var(--background-modifier-border));
-  border-radius: 14px;
-  box-shadow: 0 12px 34px var(--background-modifier-box-shadow);
-  padding: 14px;
-  z-index: 6;
-  animation: hyo-vv-overlay-in 0.2s ease-out;
-}
-.hyo-vv-perm-h { font-size: 12px; font-weight: 700; color: #b98328; margin-bottom: 4px; }
-.hyo-vv-perm-txt { font-size: 13px; color: var(--text-normal); margin-bottom: 12px; line-height: 1.4; }
-.hyo-vv-perm-txt code { background: var(--background-modifier-hover); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
-.hyo-vv-perm-btns { display: flex; gap: 8px; }
-/* Specificity bumped (button.class) to beat the global `.hyo-plugin button` reset. */
-.hyo-vv-perm-btns button.hyo-vv-perm-allow,
-.hyo-vv-perm-btns button.hyo-vv-perm-always,
-.hyo-vv-perm-btns button.hyo-vv-perm-deny {
-  flex: 1; border: none; border-radius: 8px; padding: 8px 6px; font-size: 12px; font-weight: 600; cursor: pointer;
-}
-.hyo-vv-perm-btns button.hyo-vv-perm-allow { background: var(--interactive-accent); color: var(--text-on-accent); }
-.hyo-vv-perm-btns button.hyo-vv-perm-always { background: var(--background-modifier-hover); color: var(--text-normal); }
-.hyo-vv-perm-btns button.hyo-vv-perm-deny { background: color-mix(in srgb, var(--text-error) 16%, transparent); color: var(--text-error); }
-.hyo-blob.dim .hyo-blob-core { opacity: 0.45; }
-
-/* On a live call the transcript / mute / end buttons sit inside the surface,
-   so anything floating over the stage stops above them: the controls stay
-   reachable while a card or a permission ask is up. The height is the bar's
-   own box — 46px button + 14px above + 30px below. */
-.hyo-voiceview.live { --hyo-vv-barh: 90px; }
-.hyo-voiceview.live .hyo-vv-overlay { bottom: calc(14px + var(--hyo-vv-barh)); }
-.hyo-voiceview.live .hyo-vv-perm { bottom: calc(16px + var(--hyo-vv-barh)); }
-
-/* --- back-to-voice bar (shown above the transcript when flipped open) --- */
-.hyo-vv-backbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 14px; border-bottom: 1px solid var(--background-modifier-border);
-}
-.hyo-vv-backbar a { color: var(--interactive-accent); font-size: 12px; font-weight: 600; cursor: pointer; }
-.hyo-vv-backbar span { font-size: 12px; color: var(--text-muted); }
-
-/* control-bar side buttons (transcript toggle, end) */
-.hyo-voice-side-btn { cursor: pointer; }
-.hyo-voice-side-btn.active { color: var(--interactive-accent); }
-.hyo-voice-end-btn { margin-left: auto; }
-.hyo-voice-record-btn.muted { background: var(--background-modifier-border); color: var(--text-muted); box-shadow: none; }
-
-/* voice-view top bar + new conversation */
-.hyo-vv-topbar { display: flex; justify-content: flex-end; padding: 8px 10px 0; }
-.hyo-vv-topbar button.hyo-vv-newbtn {
-  border: 1px solid var(--background-modifier-border);
-  background: var(--background-primary);
-  color: var(--text-muted);
-  border-radius: 8px;
-  padding: 4px 10px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.hyo-vv-topbar button.hyo-vv-newbtn:hover { color: var(--text-normal); background: var(--background-modifier-hover); }
-
-/* "show last on screen" pill (re-summon a dismissed overlay) */
-.hyo-vv-stage button.hyo-vv-showlast {
-  border: 1px solid color-mix(in srgb, #e0932f 40%, var(--background-modifier-border));
-  background: color-mix(in srgb, #e0932f 8%, var(--background-primary));
-  color: #b98328;
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.hyo-vv-stage button.hyo-vv-showlast:hover { background: color-mix(in srgb, #e0932f 14%, var(--background-primary)); }
-
 /* ============================================================
-   History as a full task screen. Shares the chat top bar; the
-   clock button toggles chat <-> this view. Premium list feel:
+   History: the panel's second side. Premium list feel —
    soft-shadowed cards, no hard borders, sticky day headers.
    ============================================================ */
-
-.hyo-history-btn { position: relative; }
-.hyo-history-btn-active { background: var(--background-modifier-hover); color: var(--interactive-accent); border-radius: 6px; }
-.hyo-history-badge {
-  position: absolute; top: -3px; right: -4px;
-  min-width: 13px; height: 13px; padding: 0 3px; border-radius: 7px;
-  background: var(--interactive-accent); color: var(--text-on-accent, #fff);
-  font-size: 8.5px; font-weight: 700; line-height: 13px; text-align: center;
-}
 
 .hyo-ts-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--background-primary-alt); }
 
@@ -2811,8 +2497,8 @@ button.hyo-ask-send:disabled {
 }
 .hyo-ts-search-field {
   flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0;
-  background: var(--background-primary); border: 1px solid var(--background-modifier-border);
-  border-radius: 8px; padding: 0 8px; height: 30px;
+  background: var(--background-primary-alt); border: 1px solid var(--background-modifier-border);
+  border-radius: 8px; padding: 0 8px; height: 32px;
 }
 .hyo-ts-search-field:focus-within { border-color: var(--interactive-accent); }
 .hyo-ts-search-field svg { flex: none; color: var(--text-faint); }
@@ -2827,12 +2513,11 @@ button.hyo-ask-send:disabled {
   font-size: 12.5px; color: var(--text-normal);
 }
 .hyo-ts-search .hyo-ts-search-input::placeholder { color: var(--text-faint); }
-.hyo-ts-search .hyo-ts-search-clear {
+.hyo-plugin .hyo-ts-search button.hyo-ts-search-clear.hyo-ts-search-clear {
   flex: none; display: flex; align-items: center; justify-content: center;
-  width: 18px; height: 18px; padding: 0; border: none; border-radius: 50%;
+  width: 22px; height: 22px; padding: 0; border: none; border-radius: 50%;
   background: transparent; color: var(--text-faint); cursor: pointer; box-shadow: none;
 }
-.hyo-ts-search .hyo-ts-search-clear:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
 /* Full text is Obsidian's own switch (.checkbox-container), label beside it. */
 .hyo-ts-search .hyo-ts-search-mode {
   flex: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
@@ -2841,37 +2526,17 @@ button.hyo-ask-send:disabled {
 }
 .hyo-ts-search .hyo-ts-search-mode-on { color: var(--text-normal); }
 .hyo-ts-search .hyo-ts-search-mode .checkbox-container { margin: 0; }
-.hyo-ts-search .hyo-ts-refresh {
+.hyo-plugin .hyo-ts-search button.hyo-ts-refresh.hyo-ts-refresh {
   flex: none; display: flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; padding: 0; border-radius: 8px; cursor: pointer;
+  width: 32px; height: 32px; padding: 0; border-radius: 8px; cursor: pointer;
   background: transparent; border: 1px solid var(--background-modifier-border);
   color: var(--text-muted); box-shadow: none;
 }
-.hyo-ts-search .hyo-ts-refresh:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
 .hyo-ts-search .hyo-ts-refresh-busy svg { animation: hyo-ts-spin .7s linear infinite; }
 @keyframes hyo-ts-spin { to { transform: rotate(360deg); } }
-.hyo-ts-searching { padding: 6px 12px 0; font-size: 11px; color: var(--text-faint); }
+.hyo-ts-searching { padding: 0 12px 6px; font-size: 11px; color: var(--text-faint); background: var(--background-primary); }
 
-/* Filters */
-.hyo-ts-filters {
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-  padding: 9px 12px; border-bottom: 1px solid var(--background-modifier-border);
-  background: var(--background-primary-alt);
-}
-.hyo-ts-filters::-webkit-scrollbar { display: none; }
-.hyo-ts-filter {
-  flex: none; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11.5px; font-weight: 500; white-space: nowrap; color: var(--text-muted);
-  background: transparent; border: 1px solid var(--background-modifier-border);
-  border-radius: 999px; padding: 4px 12px; cursor: pointer;
-}
-.hyo-ts-filter:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
-.hyo-ts-filter-on { background: var(--interactive-accent); border-color: var(--interactive-accent); color: var(--text-on-accent, #fff); }
-.hyo-ts-filter-count { font-size: 10px; font-weight: 700; opacity: .75; }
-.hyo-ts-filter-empty { opacity: .5; }
-.hyo-ts-filter-empty.hyo-ts-filter-on { opacity: 1; }
-
-.hyo-ts-list { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 14px; }
+.hyo-ts-list { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 12px 14px; }
 .hyo-ts-empty { padding: 44px 12px; text-align: center; color: var(--text-faint); font-size: 12.5px; }
 
 /* Sticky, legible day headers */
@@ -2881,74 +2546,54 @@ button.hyo-ask-send:disabled {
   font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
   color: var(--text-normal); opacity: .85;
   background: var(--background-primary-alt);
-  padding: 12px 2px 7px;
-  border-bottom: 1px solid var(--background-modifier-border);
-  margin-bottom: 8px;
+  padding: 10px 2px 7px;
 }
 
-/* Premium card: no border, soft shadow, sits above the cream. */
+/* Premium card: no border, soft shadow, sits above the cream. The pin button
+   is always there, bottom right, so nothing changes on hover. */
 .hyo-ts-card {
   position: relative;
   background: var(--background-primary);
   border-radius: 12px;
-  padding: 13px 14px; margin-bottom: 9px;
+  padding: 12px 12px 10px 14px; margin-bottom: 9px;
   box-shadow: 0 1px 2px rgba(40,30,20,.05), 0 3px 10px rgba(40,30,20,.05);
   cursor: pointer; transition: box-shadow .14s, background .14s;
 }
-.hyo-ts-card:hover { background: var(--background-modifier-hover); box-shadow: 0 2px 4px rgba(40,30,20,.07), 0 6px 18px rgba(40,30,20,.08); }
 .theme-dark .hyo-ts-card { box-shadow: 0 1px 2px rgba(0,0,0,.25); }
-.theme-dark .hyo-ts-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.35); }
-.hyo-ts-card.hyo-ts-closed { opacity: .55; }
 
-.hyo-ts-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
 .hyo-ts-title { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--text-normal); line-height: 1.3; }
 .hyo-ts-pin-mark { flex: none; display: inline-flex; color: var(--interactive-accent); }
 .hyo-ts-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hyo-ts-rename {
-  font-size: 13.5px; font-weight: 600; color: var(--text-normal);
-  background: var(--background-primary-alt);
-  border: 1px solid var(--interactive-accent); border-radius: 6px;
-  padding: 2px 6px; width: 100%; outline: none;
-}
 
-/* Chips: attention = red (loud), response = soft terracotta (backlog). */
-.hyo-ts-pill {
-  flex: none; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 10px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
-  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-}
-.hyo-ts-pill-needs-attention { background: #D64B3F; color: #fff; }
-.hyo-ts-pill-needs-response { background: color-mix(in srgb, var(--interactive-accent) 13%, var(--background-primary)); color: color-mix(in srgb, var(--interactive-accent) 82%, var(--text-normal)); }
-.hyo-ts-pill-working { background: color-mix(in srgb, var(--color-green) 18%, var(--background-primary)); color: var(--color-green); }
-.hyo-ts-pill-closed { background: var(--background-modifier-hover); color: var(--text-muted); }
-.hyo-ts-livedot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-green); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--color-green) 25%, transparent); }
-
-.hyo-ts-peek { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.hyo-ts-card-foot { display: flex; align-items: center; margin-top: 9px; }
+.hyo-ts-peek { font-size: 12px; color: var(--text-muted); margin-top: 5px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hyo-ts-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; }
 .hyo-ts-time { font-size: 10.5px; color: var(--text-faint); display: inline-flex; align-items: center; gap: 6px; }
 .hyo-ts-openmark { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--interactive-accent); }
 
-/* Icon actions, absolute top-right so hover never resizes the card. */
-.hyo-ts-actions { position: absolute; top: 10px; right: 11px; display: none; align-items: center; gap: 5px; }
-.hyo-ts-card:hover .hyo-ts-actions { display: inline-flex; }
-.hyo-ts-card:hover .hyo-ts-pill { visibility: hidden; }
-.hyo-ts-act {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; padding: 0; color: var(--text-muted);
+.hyo-plugin .hyo-chat-panel button.hyo-ts-act.hyo-ts-act {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; color: var(--text-muted);
   background: var(--background-primary-alt);
   border: 1px solid var(--background-modifier-border); border-radius: 8px; cursor: pointer;
 }
-.hyo-ts-act:hover { background: var(--background-modifier-hover); color: var(--text-normal); border-color: var(--interactive-accent); }
-.hyo-ts-act-on { color: var(--interactive-accent); border-color: var(--interactive-accent); }
+.hyo-plugin .hyo-chat-panel button.hyo-ts-act-on { color: var(--interactive-accent); border-color: var(--interactive-accent); }
 
-.hyo-ts-loadmore {
-  display: block; margin: 8px auto 6px; padding: 8px 18px;
+.hyo-plugin .hyo-chat-panel button.hyo-ts-loadmore.hyo-ts-loadmore {
+  display: block; margin: 8px auto 6px; padding: 0 18px; height: 36px;
   font-size: 12px; font-weight: 500; color: var(--text-muted);
   background: var(--background-primary);
   border: 1px solid var(--background-modifier-border); border-radius: 8px; cursor: pointer;
   box-shadow: 0 1px 2px rgba(40,30,20,.05);
 }
-.hyo-ts-loadmore:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+
+@media (hover: hover) {
+  .hyo-ts-card:hover { background: var(--background-modifier-hover); box-shadow: 0 2px 4px rgba(40,30,20,.07), 0 6px 18px rgba(40,30,20,.08); }
+  .theme-dark .hyo-ts-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.35); }
+  .hyo-plugin .hyo-ts-search button.hyo-ts-search-clear:hover,
+  .hyo-plugin .hyo-ts-search button.hyo-ts-refresh:hover,
+  .hyo-plugin .hyo-chat-panel button.hyo-ts-loadmore:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+  .hyo-plugin .hyo-chat-panel button.hyo-ts-act:hover { background: var(--background-modifier-hover); color: var(--text-normal); border-color: var(--interactive-accent); }
+}
 
 /* ── Mobile session chip + panel (agent · model · permissions) ─────────── */
 .hyo-chat-panel { position: relative; }
@@ -3013,6 +2658,22 @@ button.hyo-ask-send:disabled {
 .hyo-session-opt-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
 .hyo-session-opt-name { text-transform: capitalize; }
 .hyo-session-opt-tick { margin-left: auto; color: var(--text-accent); font-weight: 700; }
+.hyo-session-opt-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hyo-session-opt-desc { font-size: 12px; font-weight: 400; color: var(--text-muted); line-height: 1.35; }
+.hyo-session-opt-badge {
+  margin-left: 6px; padding: 1px 6px; border-radius: 6px;
+  background: var(--background-secondary); color: var(--text-muted);
+  font-size: 10.5px; font-weight: 600; text-transform: none;
+}
+/* A model by ID, as the desktop's picker has. */
+.hyo-session-custom { display: flex; gap: 8px; padding: 6px 2px 2px; }
+.hyo-session-custom input.hyo-session-custom-input { flex: 1; min-width: 0; height: 38px; font-size: 14px; border-radius: 10px; }
+.hyo-plugin button.hyo-session-custom-btn { height: 38px; padding: 0 14px; border-radius: 10px; font-size: 14px; }
+/* The context gauge and Compact now, as in the desktop's context popup. */
+.hyo-session-context { padding: 4px 4px 2px; }
+.hyo-session-context-row { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; }
+.hyo-session-context-row.small { font-size: 12px; color: var(--text-muted); }
+.hyo-plugin button.hyo-session-compact { width: 100%; height: 40px; margin-top: 8px; border-radius: 10px; font-size: 14px; }
 
 /* ── Mobile UI styles (scoped to .is-mobile so desktop is untouched) ─── */
 .is-mobile /* Hyo Plugin — Obsidian theme-aware styles */
@@ -3421,20 +3082,20 @@ button.hyo-ask-send:disabled {
 .is-mobile .hyo-permission-buttons button:hover {
   background: var(--background-modifier-hover);
 }
-.is-mobile .hyo-permission-deny {
-  color: var(--text-error) !important;
+.is-mobile .hyo-permission-deny.hyo-permission-deny {
+  color: var(--text-error);
 }
-.is-mobile .hyo-permission-allow {
-  background: var(--interactive-accent) !important;
-  color: var(--text-on-accent) !important;
-  border-color: var(--interactive-accent) !important;
+.is-mobile .hyo-permission-allow.hyo-permission-allow {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
 }
-.is-mobile .hyo-permission-allow:hover {
-  background: var(--interactive-accent-hover) !important;
+.is-mobile .hyo-permission-allow.hyo-permission-allow:hover {
+  background: var(--interactive-accent-hover);
 }
-.is-mobile .hyo-permission-allow-always {
-  color: var(--text-muted) !important;
-  font-size: 11px !important;
+.is-mobile .hyo-permission-allow-always.hyo-permission-allow-always {
+  color: var(--text-muted);
+  font-size: 11px;
 }
 .is-mobile /* Ask question */
 /* ── AskQuestion ── */
@@ -3674,13 +3335,13 @@ button.hyo-ask-send:disabled {
 .is-mobile .hyo-plan-review-reject:hover {
   background: var(--background-modifier-hover);
 }
-.is-mobile .hyo-plan-review-approve {
-  background: var(--interactive-accent) !important;
-  color: var(--text-on-accent) !important;
-  border-color: var(--interactive-accent) !important;
+.is-mobile .hyo-plan-review-approve.hyo-plan-review-approve {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
 }
-.is-mobile .hyo-plan-review-approve:hover {
-  background: var(--interactive-accent-hover) !important;
+.is-mobile .hyo-plan-review-approve.hyo-plan-review-approve:hover {
+  background: var(--interactive-accent-hover);
 }
 .is-mobile /* Streaming state */
 .hyo-streaming-cursor {
@@ -3802,11 +3463,11 @@ button.hyo-ask-send:disabled {
 .is-mobile .hyo-attachment-chip-ref .hyo-attachment-tokens {
   color: var(--text-accent);
 }
-.is-mobile .hyo-attachment-remove {
+.is-mobile .hyo-attachment-remove.hyo-attachment-remove {
   font-size: 14px;
   line-height: 1;
   color: var(--text-faint);
-  padding: 0 2px !important;
+  padding: 0 2px;
   cursor: pointer;
 }
 .is-mobile .hyo-attachment-remove:hover {
@@ -3845,13 +3506,13 @@ button.hyo-ask-send:disabled {
   min-width: 180px;
   z-index: 100;
 }
-.is-mobile .hyo-attach-popup-item {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: flex-start !important;
+.is-mobile .hyo-attach-popup-item.hyo-attach-popup-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
   gap: 8px;
   width: 100%;
-  padding: 7px 10px !important;
+  padding: 7px 10px;
   border-radius: var(--radius-s);
   font-size: 13px;
   color: var(--text-normal);
@@ -3867,6 +3528,11 @@ button.hyo-ask-send:disabled {
   background: var(--background-modifier-hover);
 }
 .is-mobile .hyo-input {
+  /* Sized by its own height, which Hyo sets as the text grows. The shared
+     .hyo-input rule gives it flex: 1, and inside this column card that makes
+     the flex basis win over the height, pinning the box at one line. */
+  flex: 0 0 auto;
+  overflow-y: auto;
   width: 100%;
   min-width: 0;
   padding: 2px 2px 8px;
@@ -3878,7 +3544,7 @@ button.hyo-ask-send:disabled {
   line-height: 1.4;
   resize: none;
   min-height: 24px;
-  max-height: 150px;
+  max-height: 200px;
   /* This is a bare <textarea>, so it inherits Obsidian's default form styling
      AND the active theme's `textarea { border-radius: var(--input-radius) }`.
      The visible container is the .hyo-input-card around it — the textarea
@@ -3911,38 +3577,6 @@ button.hyo-ask-send:disabled {
   justify-content: center;
   flex-shrink: 0;
   transition: background 0.15s, color 0.15s;
-}
-.is-mobile /* Voice-conversation toggle — sits beside the mic. Off = muted outline; on =
-   the accent colour, .is-mobile so it's obvious the mic will now speak replies back. */
-.hyo-voicemode-toggle {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  color: var(--text-muted);
-  background: transparent;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: background 0.15s, color 0.15s;
-}
-.is-mobile .hyo-voicemode-toggle:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-.is-mobile .hyo-voicemode-toggle.active {
-  color: var(--text-on-accent);
-  background: var(--interactive-accent);
-}
-/* While a dictation is recording or transcribing, the toggle is dimmed and
-   inert, so a stray tap can't switch modes and lose the take. */
-.is-mobile .hyo-voicemode-toggle.dictating,
-.is-mobile .hyo-voicemode-toggle:disabled {
-  opacity: 0.3;
-  pointer-events: none;
-  background: transparent;
-  color: var(--text-muted);
 }
 .is-mobile .hyo-mic-btn:hover {
   color: var(--text-normal);
@@ -4070,200 +3704,31 @@ button.hyo-ask-send:disabled {
   color: var(--text-normal);
   background: var(--background-modifier-hover);
 }
-.is-mobile .hyo-send-btn {
+.is-mobile .hyo-send-btn.hyo-send-btn {
   width: 38px;
   height: 38px;
-  border-radius: 50% !important;
-  background: var(--interactive-accent) !important;
-  color: var(--text-on-accent) !important;
-  padding: 0 !important;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   transition: background 0.15s, transform 0.1s;
 }
-.is-mobile .hyo-send-btn:hover {
-  background: var(--interactive-accent-hover) !important;
+.is-mobile .hyo-send-btn.hyo-send-btn:hover {
+  background: var(--interactive-accent-hover);
 }
 .is-mobile .hyo-send-btn:active {
   transform: scale(0.93);
 }
 .is-mobile /* Stop button — red */
-.hyo-send-btn.hyo-stop {
-  background: var(--text-error) !important;
+.hyo-send-btn.hyo-stop.hyo-stop {
+  background: var(--text-error);
 }
-.is-mobile .hyo-send-btn.hyo-stop:hover {
-  background: #b55555 !important;
-}
-.is-mobile /* Tab bar — sits at the bottom of the panel, .is-mobile just above the input card.
-   Connection dot, .is-mobile then the scrollable tab list, .is-mobile then the new-tab action
-   pushed to the far right. */
-.hyo-tabs {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px 4px;
-}
-.is-mobile /* Gateway connection dot — the only remaining trace of connection status
-   now that the separate status strip is gone. */
-.hyo-conn-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--text-faint);
-  flex: 0 0 auto;
-}
-.is-mobile .hyo-conn-dot-connected {
-  background: var(--color-green);
-}
-.is-mobile .hyo-conn-dot-connecting, .is-mobile .hyo-conn-dot-reconnecting {
-  background: var(--color-yellow);
-}
-.is-mobile .hyo-conn-dot-disconnected {
-  background: var(--color-red);
-}
-.is-mobile /* Scrollable tab list */
-.hyo-tabs-left {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  gap: 6px;
-}
-.is-mobile .hyo-tabs-left::-webkit-scrollbar {
-  height: 0;
-}
-.is-mobile /* Right side — action buttons, .is-mobile pushed to the far right by hyo-tabs-left's
-   flex: 1 */
-.hyo-tabs-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-shrink: 0;
-}
-.is-mobile /* Action button styling */
-.hyo-action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  color: var(--text-muted);
-  background: transparent;
-  border-radius: var(--radius-s);
-  transition: all 0.1s;
-}
-.is-mobile .hyo-action-btn:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-.is-mobile /* Individual tab — a small rounded pill, .is-mobile not a browser-style joined tab, .is-mobile since the bar now floats above the input rather than capping the panel. */
-.hyo-tab {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 0 0 auto;
-  max-width: 200px;
-  padding: 5px 10px;
-  border-radius: 9px;
-  border: 1px solid var(--background-modifier-border);
-  background: var(--background-secondary);
-  cursor: pointer;
-  color: var(--text-muted);
-  font-size: 12.5px;
-  white-space: nowrap;
-  user-select: none;
-  transition: color 0.1s, background 0.1s, border-color 0.1s;
-}
-.is-mobile .hyo-tab:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-.is-mobile .hyo-tab-active {
-  color: var(--text-normal);
-  background: var(--background-primary);
-  border-color: var(--background-modifier-border-hover);
-}
-.is-mobile .hyo-tab-active:hover {
-  background: var(--background-primary);
-}
-.is-mobile /* Tab title */
-.hyo-tab-title {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
-}
-.is-mobile /* Close button — always reserves space, .is-mobile visible on hover/active */
-.hyo-tab-close {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 4px;
-  font-size: 14px;
-  line-height: 1;
-  color: var(--text-muted) !important;
-  opacity: 0;
-  transition: opacity 0.1s;
-}
-.is-mobile .hyo-tab-close:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-.is-mobile .hyo-tab:hover .hyo-tab-close, .is-mobile .hyo-tab-active .hyo-tab-close {
-  opacity: 1;
-}
-.is-mobile /* Working — Claude is running. Green "go" dot with a calm scale pulse: alive, .is-mobile but ambient (this is the constant background state, .is-mobile so it stays gentle). */
-.hyo-tab-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-green, #4bb377);
-  flex-shrink: 0;
-  animation: hyo-dot-working-pulse 1.5s ease-in-out infinite;
-}
-@keyframes hyo-dot-working-pulse {
-  0%, 100% { transform: scale(1);    opacity: 0.55; }
-  50%      { transform: scale(1.15); opacity: 1; }
-}
-.is-mobile /* Waiting on you — Claude is blocked awaiting a permission, .is-mobile answer, .is-mobile or plan
-   approval. Warm peach "your turn" colour + an assertive scale-and-glow pulse
-   that pulls the eye from another tab, .is-mobile unlike the calm green working dot. */
-.hyo-tab-dot-waiting {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #f0a875;
-  animation: hyo-dot-waiting-pulse 1.1s ease-in-out infinite;
-}
-@keyframes hyo-dot-waiting-pulse {
-  0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 2px rgba(240, 168, 117, 0.4);
-    opacity: 1;
-  }
-  50% {
-    transform: scale(1.25);
-    box-shadow: 0 0 0 6px rgba(240, 168, 117, 0);
-    opacity: 1;
-  }
-}
-.is-mobile .hyo-tab-rename-input {
-  width: 100px;
-  padding: 2px 6px;
-  font-size: 12px;
-  border: 1px solid var(--interactive-accent);
-  border-radius: var(--radius-s);
-  background: var(--background-primary);
-  color: var(--text-normal);
-  outline: none;
+.is-mobile .hyo-send-btn.hyo-stop.hyo-stop:hover {
+  background: #b55555;
 }
 .is-mobile /* Session dropdown */
 .hyo-session-dropdown {
@@ -4334,13 +3799,13 @@ button.hyo-ask-send:disabled {
 .is-mobile .hyo-session-dropdown-date:first-child {
   padding-top: 0;
 }
-.is-mobile .hyo-session-dropdown-item {
+.is-mobile .hyo-session-dropdown-item.hyo-session-dropdown-item {
   display: block;
   width: 100%;
-  padding: 6px 14px !important;
-  color: var(--text-normal) !important;
+  padding: 6px 14px;
+  color: var(--text-normal);
   font-size: 13px;
-  text-align: left !important;
+  text-align: left;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -4890,6 +4355,9 @@ button.hyo-ask-send:disabled {
   opacity: 0;
   transition: opacity 0.15s;
 }
+/* On a phone the copy button is always there. Revealing it on :hover made
+   iOS spend the first tap on a reply (a link, a file chip) as a hover. */
+.is-mobile .hyo-message-actions,
 .is-mobile .hyo-message-assistant:hover .hyo-message-actions {
   opacity: 1;
 }
@@ -4936,533 +4404,49 @@ button.hyo-ask-send:disabled {
 .is-mobile .hyo-recover-button:hover {
   background: var(--interactive-accent-hover);
 }
-.is-mobile /* ======================= Voice Mode ======================= */
-
-/* Status bar voice toggle */
-.hyo-voice-toggle {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  color: var(--text-muted);
-  background: transparent;
-  border-radius: var(--radius-s);
-  font-size: 12px;
-  transition: all 0.1s;
-  cursor: pointer;
-}
-.is-mobile .hyo-voice-toggle:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
-}
-.is-mobile .hyo-voice-toggle.active {
-  color: var(--interactive-accent);
-  background: color-mix(in srgb, var(--interactive-accent) 12%, transparent);
-}
-.is-mobile .hyo-voice-toggle.disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.is-mobile .hyo-voice-toggle.disabled:hover {
-  background: transparent;
-  color: var(--text-muted);
-}
-.is-mobile /* Voice controls — replaces the text input when voice mode is active */
-.hyo-voice-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-}
-.is-mobile /* Mic / record button — big, .is-mobile coloured, .is-mobile obvious CTA */
-.hyo-voice-record-btn {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  border: none;
-  border-radius: 50%;
-  background-color: var(--interactive-accent);
-  color: var(--text-on-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.15s;
-  flex-shrink: 0;
-  padding: 0;
-  margin: 0;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--interactive-accent) 30%, transparent);
-}
-.is-mobile .hyo-voice-record-btn:hover {
-  filter: brightness(1.1);
-  background-color: var(--interactive-accent);
-}
-.is-mobile .hyo-voice-record-btn.recording {
-  background: var(--text-error);
-  color: white;
-  animation: hyo-voice-pulse 1.5s ease-in-out infinite;
-}
-.is-mobile .hyo-voice-record-btn.disabled {
-  opacity: 0.5;
-  cursor: default;
-  filter: none;
-}
 @keyframes hyo-voice-pulse {
   0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--text-error) 40%, transparent); }
   50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--text-error) 0%, transparent); }
 }
-.is-mobile /* Status label */
-.hyo-voice-status-label {
-  font-size: 13px;
-  color: var(--text-muted);
-  flex: 1;
-}
-.is-mobile /* Playback controls */
-.hyo-voice-playback {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.is-mobile .hyo-voice-ctrl-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 32px;
-  height: 32px;
-  padding: 0 8px;
-  border-radius: var(--radius-s);
-  color: var(--text-muted);
-  background: var(--background-modifier-border);
-  cursor: pointer;
-  transition: all 0.1s;
-}
-.is-mobile .hyo-voice-ctrl-btn:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-border-hover);
-}
-.is-mobile .hyo-voice-ctrl-btn svg {
-  width: 16px;
-  height: 16px;
-}
-.is-mobile .hyo-voice-speed-btn {
-  min-width: 40px;
-  padding: 0 8px;
-  font-size: 12px;
-  font-weight: 600;
-  font-family: var(--font-monospace);
-}
 .is-mobile /* iPad/tablet fix (2026-07-18): on `is-tablet`, .is-mobile Obsidian collapses button-icon
    SVG width to 0 (diagnostic showed svg:0x15) so the icons vanish while the
    buttons stay. Force explicit icon dimensions so nothing can flatten them. */
-.hyo-input-controls button svg, .is-mobile .hyo-tabs button svg {
-  width: 16px !important;
-  height: 16px !important;
-  flex-shrink: 0 !important;
+.hyo-input-controls.hyo-input-controls button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 .is-mobile /* Remove the white seam at the top: Obsidian's pane header for our view
    renders white while the chat panel is cream. Paint the whole leaf (header
    included) to match --background-primary-alt. Scoped to our view type only. */
-.workspace-leaf-content[data-type="hyo-plugin-view"] {
-  background: var(--background-primary-alt) !important;
+.workspace-leaf-content.workspace-leaf-content[data-type="hyo-plugin-view"] {
+  background: var(--background-primary-alt);
 }
-.is-mobile .workspace-leaf-content[data-type="hyo-plugin-view"] .view-header {
-  background: transparent !important;
-  border-bottom: none !important;
-}
-.is-mobile /* White-seam fix (mobile): our panel lives in Obsidian's mobile drawer. In
-   light mode the drawer tab header/container is white while our chat is cream, .is-mobile creating a seam above the panel. Paint the whole drawer tab (header + body)
-   to match --background-primary-alt. Scoped via :has() to our view only. */
-.workspace-drawer-active-tab-container:has([data-type="hyo-plugin-view"]), .is-mobile .workspace-drawer-active-tab-container:has([data-type="hyo-plugin-view"]) .workspace-drawer-active-tab-header, .is-mobile .workspace-leaf-content[data-type="hyo-plugin-view"], .is-mobile .workspace-leaf-content[data-type="hyo-plugin-view"] .view-header {
-  background-color: var(--background-primary-alt) !important;
-  border-bottom: none !important;
-}
-.is-mobile /* Wider net for the drawer chrome (the white strip above the tab + the footer
-   band below the input). Paint every drawer structural container that wraps our
-   view. Scoped via :has() so only the Hyo drawer is affected. */
-.workspace-drawer:has([data-type="hyo-plugin-view"]), .is-mobile .workspace-drawer:has([data-type="hyo-plugin-view"]) [class*="workspace-drawer-active-tab"], .is-mobile .workspace-drawer:has([data-type="hyo-plugin-view"]) [class*="workspace-drawer-header"], .is-mobile .workspace-drawer:has([data-type="hyo-plugin-view"]) [class*="workspace-drawer-footer"], .is-mobile .workspace-drawer-active-tab-header:has([data-type="hyo-plugin-view"]) {
-  background-color: var(--background-primary-alt) !important;
-}
-.is-mobile /* Definitive white-seam fix (probe-confirmed, .is-mobile :has supported). Paint every
-   drawer structural element the probe flagged white — scoped to the right
-   drawer when it hosts our Hyo view, .is-mobile so nothing else is affected. */
-.workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]), .is-mobile .workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) [class*="workspace-drawer"], .is-mobile .workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) .workspace-leaf, .is-mobile .workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) .workspace-leaf-content, .is-mobile .workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) .view-header, .is-mobile .workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) .view-content {
-  background-color: var(--background-primary-alt) !important;
-  border-color: transparent !important;
-}
-.is-mobile /* The one remaining white band: `metadata-content` in the drawer footer
-   (probe-flagged, .is-mobile missed by the drawer-class net). Paint it too. */
-.workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) .metadata-content, .is-mobile .workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) .metadata-container, .is-mobile .workspace-drawer.mod-right:has([data-type="hyo-plugin-view"]) .view-content > * {
-  background-color: var(--background-primary-alt) !important;
-}
-.is-mobile /* ============================================================
-   Voice-first view (the Blob) — ported from the desktop plugin, .is-mobile adapted for walkie-talkie: the Blob IS the talk button.
-   ============================================================ */
-.hyo-voiceview {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  /* No overflow:hidden anywhere above the blob — on a short phone view it
-     clipped the soft halo into a hard line at the top. The halo is transparent
-     at its edges, so with no clip it just fades out naturally. */
-}
-.is-mobile .hyo-vv-stage {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding: 20px;
-}
-.is-mobile /* --- the Blob --- */
-.hyo-blob {
-  width: 160px;
-  height: 160px;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  -webkit-user-select: none;
-  user-select: none;
-}
-.is-mobile .hyo-blob:active .hyo-blob-core { transform: scale(0.94); }
-.is-mobile .hyo-blob-core {
-  width: 96px;
-  height: 96px;
-  border-radius: 56% 44% 60% 40% / 48% 62% 38% 52%;
-  background: #b9c1cd;
-  transition: background 0.4s, width 0.4s, height 0.4s, transform 0.12s;
-  animation: hyo-blob-morph 7s ease-in-out infinite;
-  position: relative;
-  z-index: 1;
-}
-@keyframes hyo-blob-morph {
-  0%, 100% { border-radius: 56% 44% 60% 40% / 48% 62% 38% 52%; }
-  50% { border-radius: 44% 56% 46% 54% / 60% 42% 58% 40%; }
-}
-.is-mobile .hyo-blob-glow {
-  position: absolute;
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  filter: blur(36px);
-  opacity: 0.28;
-  background: #b9c1cd;
-  z-index: 0;
-  transition: background 0.4s, opacity 0.4s;
-}
-.is-mobile .hyo-blob-ring {
-  position: absolute;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  opacity: 0;
-  z-index: 0;
-}
-.is-mobile .hyo-blob.idle .hyo-blob-core { width: 74px; height: 74px; background: #b9c1cd; border-radius: 50%; animation-play-state: paused; }
-.is-mobile .hyo-blob.idle .hyo-blob-glow { background: #b9c1cd; opacity: 0.22; }
-.is-mobile .hyo-blob.listening .hyo-blob-core { background: #3b6ef5; animation-duration: 4s; }
-.is-mobile .hyo-blob.listening .hyo-blob-glow { background: #3b6ef5; opacity: 0.42; }
-.is-mobile .hyo-blob.listening .hyo-blob-ring { color: #3b6ef5; animation: hyo-blob-ring 2.2s ease-out infinite; }
-.is-mobile .hyo-blob.thinking .hyo-blob-core { background: #7b5ce6; animation-duration: 2.6s; }
-.is-mobile .hyo-blob.thinking .hyo-blob-glow { background: #7b5ce6; opacity: 0.42; }
-.is-mobile .hyo-blob.speaking .hyo-blob-core { background: #e0932f; width: 120px; height: 120px; animation-duration: 1.7s; }
-.is-mobile .hyo-blob.speaking .hyo-blob-glow { background: #e0932f; opacity: 0.5; }
-.is-mobile .hyo-blob.speaking .hyo-blob-ring { color: #e0932f; animation: hyo-blob-ring 1.8s ease-out infinite; }
-.is-mobile .hyo-blob.busy { cursor: default; }
-.is-mobile .hyo-blob.dim .hyo-blob-core { opacity: 0.45; }
-@keyframes hyo-blob-ring {
-  0% { width: 150px; height: 150px; opacity: 0.32; }
-  100% { width: 214px; height: 214px; opacity: 0; }
-}
-.is-mobile /* --- status text --- */
-.hyo-vv-status { text-align: center; }
-.is-mobile .hyo-vv-state { font-size: 17px; font-weight: 600; color: var(--text-muted); }
-.is-mobile .hyo-vv-doing { font-size: 13px; color: var(--text-muted); margin-top: 3px; min-height: 1.2em; }
-.is-mobile .hyo-vv-status.listening .hyo-vv-state { color: #3b6ef5; }
-.is-mobile .hyo-vv-status.thinking .hyo-vv-state { color: #7b5ce6; }
-.is-mobile .hyo-vv-status.speaking .hyo-vv-state { color: #e0932f; }
-.is-mobile /* --- frosted on-screen overlay --- */
-.hyo-vv-overlay {
-  position: absolute;
-  inset: 14px 14px 70px 14px;
-  background: color-mix(in srgb, var(--background-primary) 72%, transparent);
-  backdrop-filter: blur(20px) saturate(1.1);
-  -webkit-backdrop-filter: blur(20px) saturate(1.1);
-  border: 1px solid color-mix(in srgb, var(--background-modifier-border) 70%, transparent);
-  border-radius: 16px;
-  box-shadow: 0 16px 50px var(--background-modifier-box-shadow);
-  padding: 12px 16px 16px;
-  overflow: auto;
-  z-index: 5;
-  animation: hyo-vv-overlay-in 0.2s ease-out;
-}
-@keyframes hyo-vv-overlay-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.is-mobile .hyo-vv-overlay-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-  position: sticky;
-  top: 0;
-}
-.is-mobile .hyo-vv-overlay-badge {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #c2892f;
-}
-.is-mobile .hyo-vv-overlay-close {
-  color: var(--text-muted);
-  cursor: pointer;
-  font-size: 14px;
-  padding: 2px 5px;
-  border-radius: 5px;
-}
-.is-mobile .hyo-vv-overlay-card + .hyo-vv-overlay-card {
-  margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--background-modifier-border);
-}
-.is-mobile .hyo-vv-overlay-card > :first-child { margin-top: 0; }
-.is-mobile .hyo-vv-overlay-card > :last-child { margin-bottom: 0; }
-.is-mobile /* --- in-view permission prompt --- */
-.hyo-vv-perm {
-  position: absolute;
-  left: 16px; right: 16px; bottom: 70px;
-  background: var(--background-primary);
-  border: 1px solid color-mix(in srgb, #e0932f 45%, var(--background-modifier-border));
-  border-radius: 14px;
-  box-shadow: 0 12px 34px var(--background-modifier-box-shadow);
-  padding: 14px;
-  z-index: 6;
-  animation: hyo-vv-overlay-in 0.2s ease-out;
-}
-.is-mobile .hyo-vv-perm-h { font-size: 12px; font-weight: 700; color: #b98328; margin-bottom: 4px; }
-.is-mobile .hyo-vv-perm-txt { font-size: 13px; color: var(--text-normal); margin-bottom: 12px; line-height: 1.4; }
-.is-mobile .hyo-vv-perm-txt code { background: var(--background-modifier-hover); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
-.is-mobile .hyo-vv-perm-btns { display: flex; gap: 8px; }
-.is-mobile .hyo-vv-perm-btns button.hyo-vv-perm-allow, .is-mobile .hyo-vv-perm-btns button.hyo-vv-perm-always, .is-mobile .hyo-vv-perm-btns button.hyo-vv-perm-deny {
-  flex: 1; border: none; border-radius: 8px; padding: 10px 6px; font-size: 12px; font-weight: 600; cursor: pointer;
-}
-.is-mobile .hyo-vv-perm-btns button.hyo-vv-perm-allow { background: var(--interactive-accent); color: var(--text-on-accent); }
-.is-mobile .hyo-vv-perm-btns button.hyo-vv-perm-always { background: var(--background-modifier-hover); color: var(--text-normal); }
-.is-mobile .hyo-vv-perm-btns button.hyo-vv-perm-deny { background: color-mix(in srgb, var(--text-error) 16%, transparent); color: var(--text-error); }
-.is-mobile /* --- back-to-voice bar (above the transcript when flipped open) --- */
-.hyo-vv-backbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 14px; border-bottom: 1px solid var(--background-modifier-border);
-}
-.is-mobile .hyo-vv-backbar a { color: var(--interactive-accent); font-size: 13px; font-weight: 600; cursor: pointer; }
-.is-mobile .hyo-vv-backbar span { font-size: 12px; color: var(--text-muted); }
-.is-mobile /* --- voice-view top bar + new conversation --- */
-.hyo-vv-topbar { display: flex; justify-content: flex-end; padding: 8px 10px 0; }
-.is-mobile .hyo-vv-topbar button.hyo-vv-newbtn {
-  border: 1px solid var(--background-modifier-border);
-  background: var(--background-primary);
-  color: var(--text-muted);
-  border-radius: 8px;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.is-mobile /* --- bottom control bar: all controls together, .is-mobile matching pills --- */
-.hyo-vv-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 12px 16px;
-  border-top: 1px solid var(--background-modifier-border);
-  /* Solid + above the blob so a large halo can't bleed onto the buttons. */
-  position: relative;
-  z-index: 1;
-  background: var(--background-primary);
-}
-.is-mobile /* Circular icon buttons, .is-mobile matching the plugin's mic/toggle style. */
-.hyo-vv-controls button.hyo-vv-ctrl-btn {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
+.is-mobile .workspace-leaf-content[data-type="hyo-plugin-view"] .view-header.view-header {
   background: transparent;
-  color: var(--text-muted);
-  border: 1px solid var(--background-modifier-border);
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  border-bottom: none;
 }
-.is-mobile .hyo-vv-controls button.hyo-vv-ctrl-btn:hover {
-  color: var(--text-normal);
-  background: var(--background-modifier-hover);
+/* White-seam fix (mobile): Hyo lives in Obsidian's mobile drawer. In light
+   mode the drawer chrome is white while the chat is cream, leaving seams above
+   and below the panel. HyoView marks the drawer that hosts it with
+   .hyo-drawer-host (and removes it on close), and every drawer surface inside
+   it is painted --background-primary-alt. */
+.is-mobile .workspace-drawer.hyo-drawer-host,
+.is-mobile .workspace-drawer.hyo-drawer-host [class*="workspace-drawer"],
+.is-mobile .workspace-drawer.hyo-drawer-host .workspace-leaf,
+.is-mobile .workspace-drawer.hyo-drawer-host .workspace-leaf-content,
+.is-mobile .workspace-drawer.hyo-drawer-host .view-header,
+.is-mobile .workspace-drawer.hyo-drawer-host .view-content,
+.is-mobile .workspace-drawer.hyo-drawer-host .metadata-content,
+.is-mobile .workspace-drawer.hyo-drawer-host .metadata-container,
+.is-mobile .workspace-drawer.hyo-drawer-host .view-content > * {
+  background-color: var(--background-primary-alt);
+  border-color: transparent;
 }
-.is-mobile .hyo-vv-controls button.hyo-vv-ctrl-end:hover {
-  color: var(--text-error);
-  border-color: color-mix(in srgb, var(--text-error) 40%, var(--background-modifier-border));
+.is-mobile .workspace-drawer.hyo-drawer-host .workspace-drawer-active-tab-container,
+.is-mobile .workspace-drawer.hyo-drawer-host .workspace-drawer-active-tab-header {
+  border-bottom: none;
 }
-.is-mobile /* "show last on screen" pill (re-summon a dismissed overlay) */
-.hyo-vv-stage button.hyo-vv-showlast {
-  border: 1px solid color-mix(in srgb, #e0932f 40%, var(--background-modifier-border));
-  background: color-mix(in srgb, #e0932f 8%, var(--background-primary));
-  color: #b98328;
-  border-radius: 999px;
-  padding: 6px 14px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.is-mobile /* ============================================================
-   History as a full task screen. Shares the chat top bar; the
-   clock button toggles chat <-> this view. Premium list feel:
-   soft-shadowed cards, .is-mobile no hard borders, .is-mobile sticky day headers.
-   ============================================================ */
-
-.hyo-history-btn { position: relative; }
-.is-mobile .hyo-history-btn-active { background: var(--background-modifier-hover); color: var(--interactive-accent); border-radius: 6px; }
-.is-mobile .hyo-history-badge {
-  position: absolute; top: -3px; right: -4px;
-  min-width: 13px; height: 13px; padding: 0 3px; border-radius: 7px;
-  background: var(--interactive-accent); color: var(--text-on-accent, #fff);
-  font-size: 8.5px; font-weight: 700; line-height: 13px; text-align: center;
-}
-.is-mobile .hyo-ts-screen { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--background-primary-alt); }
-
-/* Search bar */
-.is-mobile .hyo-ts-search {
-  display: flex; align-items: center; gap: 6px;
-  padding: 9px 12px 0; background: var(--background-primary-alt);
-}
-.is-mobile .hyo-ts-search-field {
-  flex: 1; display: flex; align-items: center; gap: 6px; min-width: 0;
-  background: var(--background-primary); border: 1px solid var(--background-modifier-border);
-  border-radius: 8px; padding: 0 8px; height: 34px;
-}
-.is-mobile .hyo-ts-search-field:focus-within { border-color: var(--interactive-accent); }
-.is-mobile .hyo-ts-search-field svg { flex: none; color: var(--text-faint); }
-.is-mobile .hyo-ts-search .hyo-ts-search-field input.hyo-ts-search-input,
-.is-mobile .hyo-ts-search .hyo-ts-search-field input.hyo-ts-search-input:focus,
-.is-mobile .hyo-ts-search .hyo-ts-search-field input.hyo-ts-search-input:active,
-.is-mobile .hyo-ts-search .hyo-ts-search-field input.hyo-ts-search-input:focus-visible {
-  flex: 1; min-width: 0; height: 100%; padding: 0; margin: 0;
-  background: transparent; border: none; border-radius: 0; box-shadow: none; outline: none;
-  font-size: 16px; color: var(--text-normal);
-}
-.is-mobile .hyo-ts-search .hyo-ts-search-input::placeholder { color: var(--text-faint); }
-.is-mobile .hyo-ts-search .hyo-ts-search-clear {
-  flex: none; display: flex; align-items: center; justify-content: center;
-  width: 22px; height: 22px; padding: 0; border: none; border-radius: 50%;
-  background: transparent; color: var(--text-faint); cursor: pointer; box-shadow: none;
-}
-.is-mobile .hyo-ts-search .hyo-ts-search-mode {
-  flex: none; display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
-  font-size: 12px; font-weight: 500; white-space: nowrap; color: var(--text-muted);
-  user-select: none;
-}
-.is-mobile .hyo-ts-search .hyo-ts-search-mode-on { color: var(--text-normal); }
-.is-mobile .hyo-ts-search .hyo-ts-search-mode .checkbox-container { margin: 0; }
-.is-mobile .hyo-ts-search .hyo-ts-refresh {
-  flex: none; display: flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; padding: 0; border-radius: 8px; cursor: pointer;
-  background: transparent; border: 1px solid var(--background-modifier-border);
-  color: var(--text-muted); box-shadow: none;
-}
-.is-mobile .hyo-ts-search .hyo-ts-refresh-busy svg { animation: hyo-ts-spin .7s linear infinite; }
-.is-mobile .hyo-ts-searching { padding: 6px 12px 0; font-size: 11px; color: var(--text-faint); }
-.is-mobile /* Filters */
-.hyo-ts-filters {
-  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
-  padding: 9px 12px; border-bottom: 1px solid var(--background-modifier-border);
-  background: var(--background-primary-alt);
-}
-.is-mobile .hyo-ts-filters::-webkit-scrollbar { display: none; }
-.is-mobile .hyo-ts-filter {
-  flex: none; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 11.5px; font-weight: 500; white-space: nowrap; color: var(--text-muted);
-  background: transparent; border: 1px solid var(--background-modifier-border);
-  border-radius: 999px; padding: 4px 12px; cursor: pointer;
-}
-.is-mobile .hyo-ts-filter:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
-.is-mobile .hyo-ts-filter-on { background: var(--interactive-accent); border-color: var(--interactive-accent); color: var(--text-on-accent, #fff); }
-.is-mobile .hyo-ts-filter-count { font-size: 10px; font-weight: 700; opacity: .75; }
-.is-mobile .hyo-ts-filter-empty { opacity: .5; }
-.is-mobile .hyo-ts-filter-empty.hyo-ts-filter-on { opacity: 1; }
-.is-mobile .hyo-ts-list { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 14px; }
-.is-mobile .hyo-ts-empty { padding: 44px 12px; text-align: center; color: var(--text-faint); font-size: 12.5px; }
-.is-mobile /* Sticky, .is-mobile legible day headers */
-.hyo-ts-group-block { margin-bottom: 2px; }
-.is-mobile .hyo-ts-group {
-  position: sticky; top: 0; z-index: 2;
-  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
-  color: var(--text-normal); opacity: .85;
-  background: var(--background-primary-alt);
-  padding: 12px 2px 7px;
-  border-bottom: 1px solid var(--background-modifier-border);
-  margin-bottom: 8px;
-}
-.is-mobile /* Premium card: no border, .is-mobile soft shadow, .is-mobile sits above the cream. */
-.hyo-ts-card {
-  position: relative;
-  background: var(--background-primary);
-  border-radius: 12px;
-  padding: 13px 14px; margin-bottom: 9px;
-  box-shadow: 0 1px 2px rgba(40,30,20,.05), 0 3px 10px rgba(40,30,20,.05);
-  cursor: pointer; transition: box-shadow .14s, background .14s;
-}
-.is-mobile .hyo-ts-card:hover { background: var(--background-modifier-hover); box-shadow: 0 2px 4px rgba(40,30,20,.07), 0 6px 18px rgba(40,30,20,.08); }
-.is-mobile .theme-dark .hyo-ts-card { box-shadow: 0 1px 2px rgba(0,0,0,.25); }
-.is-mobile .theme-dark .hyo-ts-card:hover { box-shadow: 0 3px 12px rgba(0,0,0,.35); }
-.is-mobile .hyo-ts-card.hyo-ts-closed { opacity: .55; }
-.is-mobile .hyo-ts-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-.is-mobile .hyo-ts-title { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--text-normal); line-height: 1.3; }
-.is-mobile .hyo-ts-pin-mark { flex: none; display: inline-flex; color: var(--interactive-accent); }
-.is-mobile .hyo-ts-title-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.is-mobile .hyo-ts-rename {
-  font-size: 13.5px; font-weight: 600; color: var(--text-normal);
-  background: var(--background-primary-alt);
-  border: 1px solid var(--interactive-accent); border-radius: 6px;
-  padding: 2px 6px; width: 100%; outline: none;
-}
-.is-mobile /* Chips: attention = red (loud), .is-mobile response = soft terracotta (backlog). */
-.hyo-ts-pill {
-  flex: none; display: inline-flex; align-items: center; gap: 5px;
-  font-size: 10px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase;
-  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
-}
-.is-mobile .hyo-ts-pill-needs-attention { background: #D64B3F; color: #fff; }
-.is-mobile .hyo-ts-pill-needs-response { background: color-mix(in srgb, var(--interactive-accent) 13%, var(--background-primary)); color: color-mix(in srgb, var(--interactive-accent) 82%, var(--text-normal)); }
-.is-mobile .hyo-ts-pill-working { background: color-mix(in srgb, var(--color-green) 18%, var(--background-primary)); color: var(--color-green); }
-.is-mobile .hyo-ts-pill-closed { background: var(--background-modifier-hover); color: var(--text-muted); }
-.is-mobile .hyo-ts-livedot { width: 5px; height: 5px; border-radius: 50%; background: var(--color-green); box-shadow: 0 0 0 2.5px color-mix(in srgb, var(--color-green) 25%, transparent); }
-.is-mobile .hyo-ts-peek { font-size: 12px; color: var(--text-muted); margin-top: 6px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.is-mobile .hyo-ts-card-foot { display: flex; align-items: center; margin-top: 9px; }
-.is-mobile .hyo-ts-time { font-size: 10.5px; color: var(--text-faint); display: inline-flex; align-items: center; gap: 6px; }
-.is-mobile .hyo-ts-openmark { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--interactive-accent); }
-.is-mobile /* Icon actions, .is-mobile absolute top-right so hover never resizes the card. */
-.hyo-ts-actions { position: absolute; top: 10px; right: 11px; display: none; align-items: center; gap: 5px; }
-.is-mobile .hyo-ts-card:hover .hyo-ts-actions { display: inline-flex; }
-.is-mobile .hyo-ts-card:hover .hyo-ts-pill { visibility: hidden; }
-.is-mobile .hyo-ts-act {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 30px; height: 30px; padding: 0; color: var(--text-muted);
-  background: var(--background-primary-alt);
-  border: 1px solid var(--background-modifier-border); border-radius: 8px; cursor: pointer;
-}
-.is-mobile .hyo-ts-act:hover { background: var(--background-modifier-hover); color: var(--text-normal); border-color: var(--interactive-accent); }
-.is-mobile .hyo-ts-act-on { color: var(--interactive-accent); border-color: var(--interactive-accent); }
-.is-mobile .hyo-ts-loadmore {
-  display: block; margin: 8px auto 6px; padding: 8px 18px;
-  font-size: 12px; font-weight: 500; color: var(--text-muted);
-  background: var(--background-primary);
-  border: 1px solid var(--background-modifier-border); border-radius: 8px; cursor: pointer;
-  box-shadow: 0 1px 2px rgba(40,30,20,.05);
-}
-.is-mobile .hyo-ts-loadmore:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
 
 /* Left-align session panel options (beats Obsidian mobile's centred button default) */
 .hyo-session-sheet .hyo-session-opt { justify-content: flex-start; text-align: left; }
@@ -5480,3 +4464,716 @@ button.hyo-ask-send:disabled {
 .hyo-check-fail { color: var(--color-red); font-weight: 700; }
 .hyo-mobile-check-detail { margin-top: 2px; font-size: 12px; color: var(--text-muted); word-break: break-word; }
 .hyo-mobile-check-fix { margin-top: 4px; font-size: 12px; color: var(--text-accent); }
+
+/* ── Tool call summary line (when "Show every tool call" is off) ── */
+.hyo-tool-run {
+  margin: 6px 0;
+  font-size: 12px;
+}
+.hyo-tool-run-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  margin-left: -6px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.hyo-tool-run-header:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+.hyo-tool-run-summary.is-running {
+  animation: hyo-tool-run-pulse 1.6s ease-in-out infinite;
+}
+@keyframes hyo-tool-run-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.hyo-tool-run-body {
+  margin: 4px 0 0 4px;
+  padding-left: 10px;
+  border-left: 2px solid var(--background-modifier-border);
+}
+.hyo-tool-run-body .hyo-tool-call {
+  margin: 4px 0;
+}
+
+/* ============================================================
+   Voice call bar (22 Oct 2026). A call sits at the top of the
+   chat like a phone call; the chat and input stay. Each finished
+   call is one line in the chat that opens its transcript.
+   Design: chad/assets/hyo-call-bar-mockup.html
+   ============================================================ */
+.hyo-callbar-wrap {
+  flex-shrink: 0;
+  padding: 8px 8px 6px;
+  background: var(--background-primary);
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.hyo-callbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 7px 7px 6px;
+  border-radius: 16px;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  overflow: hidden;
+  animation: hyo-callbar-in 0.22s ease-out;
+}
+/* A soft wash of the orb's colours behind its side of the bar. */
+.hyo-callbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background:
+    radial-gradient(120px 60px at 24px 50%, #16c47f, transparent 70%),
+    radial-gradient(160px 70px at 70px 50%, #7c3aed, transparent 70%),
+    radial-gradient(140px 60px at 120px 60%, #ff0260, transparent 70%);
+}
+.theme-dark .hyo-callbar::before { opacity: 0.22; }
+.hyo-callbar.connecting::before { opacity: 0.08; }
+.hyo-callbar > * { position: relative; }
+@keyframes hyo-callbar-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.hyo-callbar-orb { width: 40px; height: 40px; flex-shrink: 0; }
+.hyo-callbar-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.hyo-callbar-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-normal);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hyo-callbar-live {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #16c47f;
+  box-shadow: 0 0 0 3px rgba(22, 196, 127, 0.18);
+}
+.hyo-callbar-status {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+.hyo-callbar-status b { font-weight: 500; color: var(--text-normal); }
+.hyo-callbar button.hyo-callbar-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.hyo-callbar button.hyo-callbar-btn:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.hyo-callbar button.hyo-callbar-btn.muted {
+  background: color-mix(in srgb, var(--color-red) 14%, transparent);
+  color: var(--color-red);
+}
+.hyo-callbar button.hyo-callbar-end {
+  width: 44px;
+  height: 32px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  border: none;
+  background: var(--color-red);
+  color: #fff;
+  flex-shrink: 0;
+  padding: 0;
+  cursor: pointer;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--color-red) 35%, transparent);
+}
+.hyo-callbar button.hyo-callbar-end:hover { filter: brightness(1.06); }
+.hyo-callbar svg { display: block; }
+
+/* One line per call, where it started. */
+button.hyo-callline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: auto;
+  margin: 0 0 16px;
+  padding: 8px 10px 8px 8px;
+  border-radius: 12px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  box-shadow: none;
+  color: var(--text-normal);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+}
+button.hyo-callline:hover { background: var(--background-secondary); }
+.hyo-callline-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: conic-gradient(from 210deg, #16c47f, #7c3aed, #ff0260, #16c47f);
+  flex-shrink: 0;
+}
+.hyo-callline-label { font-size: 13px; font-weight: 500; }
+.hyo-callline-dur { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.hyo-callline-when { margin-left: auto; font-size: 11.5px; color: var(--text-faint); }
+.hyo-callline-chev { color: var(--text-faint); display: flex; }
+
+/* The call's transcript, in a sheet over the chat. */
+.hyo-callsheet-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(30, 24, 18, 0.28);
+  animation: hyo-fade-in 0.15s ease-out;
+}
+.theme-dark .hyo-callsheet-backdrop { background: rgba(0, 0, 0, 0.45); }
+@keyframes hyo-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.hyo-callsheet {
+  width: 100%;
+  max-height: 78%;
+  display: flex;
+  flex-direction: column;
+  background: var(--background-primary);
+  border-radius: 18px 18px 0 0;
+  border-top: 1px solid var(--background-modifier-border);
+  box-shadow: 0 -10px 30px rgba(30, 20, 10, 0.18);
+  animation: hyo-sheet-up 0.22s ease-out;
+}
+@keyframes hyo-sheet-up { from { transform: translateY(24px); } to { transform: none; } }
+.hyo-callsheet-grip {
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--background-modifier-border);
+  margin: 8px auto 2px;
+}
+.hyo-callsheet-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+.hyo-callsheet-title { font-size: 15px; font-weight: 600; color: var(--text-normal); }
+.hyo-callsheet-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
+.hyo-callsheet button.hyo-callsheet-close {
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.hyo-callsheet-body {
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  user-select: text;
+}
+.hyo-callsheet-user {
+  align-self: flex-end;
+  max-width: 82%;
+  background: var(--background-secondary);
+  padding: 8px 12px;
+  border-radius: 14px 14px 4px 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.hyo-callsheet-agent { align-self: flex-start; max-width: 86%; font-size: 13.5px; line-height: 1.5; }
+.hyo-callsheet-who { font-size: 11px; color: var(--text-faint); margin-bottom: 2px; }
+.hyo-callsheet-handoff {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 92%;
+  padding: 4px 10px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.hyo-callsheet-handoff span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hyo-callsheet-end { align-self: center; font-size: 11px; color: var(--text-faint); padding-top: 4px; }
+
+/* Phone: a touch more room for thumbs. */
+.is-mobile .hyo-callbar button.hyo-callbar-btn { width: 36px; height: 36px; }
+.is-mobile .hyo-callbar button.hyo-callbar-end { width: 48px; height: 36px; border-radius: 18px; }
+.is-mobile .hyo-callsheet { max-height: 85%; padding-bottom: env(safe-area-inset-bottom); }
+
+/* ── Background jobs ───────────────────────────────────────────────────────
+   One line per job just above the composer, Grok Bot style: who's on it and
+   what it's doing right now. Each goes when its job finishes. */
+.hyo-jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 12px 4px;
+  flex-shrink: 0;
+}
+.hyo-job {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  animation: hyo-job-in 0.2s ease-out;
+}
+@keyframes hyo-job-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to   { opacity: 1; transform: none; }
+}
+.hyo-job-avatar {
+  position: relative;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-accent);
+  font-size: 10px;
+  font-weight: 600;
+}
+/* A soft ring that breathes while the job works. */
+.hyo-job-avatar::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--interactive-accent);
+  opacity: 0;
+  animation: hyo-job-breathe 1.8s ease-in-out infinite;
+}
+@keyframes hyo-job-breathe {
+  0%, 100% { opacity: 0;   transform: scale(0.9); }
+  50%      { opacity: 0.5; transform: scale(1); }
+}
+.hyo-job-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.hyo-job-activity {
+  color: var(--text-normal);
+}
+.hyo-job-title {
+  color: var(--text-faint);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hyo-job, .hyo-job-avatar::after { animation: none; }
+}
+.is-mobile .hyo-jobs {
+  padding: 4px 14px 0;
+}
+.is-mobile .hyo-job {
+  font-size: 12.5px;
+}
+
+/* Which background job a permission ask comes from. */
+.hyo-permission-asker {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+/* ── Conversation bar + panel on a phone ──────────────────────────────────
+   The bar floats above the input card; the panel is a bottom sheet. Touch
+   targets are at least 40px, and every button is always visible (iOS spends
+   the first tap on anything that appears on :hover). */
+.is-mobile .hyo-cs-bar {
+  padding: 6px 8px 4px 14px;
+  gap: 6px;
+  background: transparent;
+  border-bottom: none;
+}
+/* The gateway connection dot at the left of the bar. */
+.is-mobile .hyo-conn-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  margin-right: 2px;
+  border-radius: 50%;
+  background: var(--text-faint);
+}
+.is-mobile .hyo-conn-dot-connected { background: var(--color-green); }
+.is-mobile .hyo-conn-dot-connecting, .is-mobile .hyo-conn-dot-reconnecting { background: var(--color-yellow); }
+.is-mobile .hyo-conn-dot-disconnected { background: var(--color-red); }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-cs-current.hyo-cs-current {
+  height: 42px;
+  gap: 9px;
+  padding: 0 12px 0 14px;
+  border-radius: 13px;
+  border-color: var(--background-modifier-border-hover, var(--background-modifier-border));
+  font-size: 14.5px;
+  -webkit-tap-highlight-color: transparent;
+}
+.is-mobile .hyo-cs-count { font-size: 12px; padding: 3px 7px; }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-cs-iconbtn { width: 40px; height: 40px; border-radius: 12px; }
+.is-mobile .hyo-cs-seg-row { padding: 0 16px 10px; }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-cs-seg-btn { height: 36px; font-size: 14px; }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-cs-done.hyo-cs-done { height: 40px; padding: 0 6px; font-size: 14px; }
+.is-mobile .hyo-cs-row {
+  gap: 12px;
+  padding: 12px 6px 12px 18px;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.is-mobile .hyo-cs-row:active { background: var(--background-modifier-hover); }
+.is-mobile .hyo-cs-row-title { font-size: 15px; }
+.is-mobile .hyo-cs-row-peek { font-size: 13px; }
+.is-mobile .hyo-cs-row-meta { font-size: 11.5px; }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-cs-row-btn { width: 40px; height: 44px; }
+.is-mobile .hyo-cs-row input.hyo-cs-rename-input,
+.is-mobile .hyo-cs-row input.hyo-cs-rename-input:focus { height: 30px; font-size: 15px; }
+.is-mobile .hyo-cs-foot { padding: 12px 18px calc(14px + env(safe-area-inset-bottom)); }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-cs-newbtn { height: 44px; border-radius: 12px; font-size: 14px; }
+
+/* History on a phone: bigger search, bigger buttons, one-tap cards. */
+.is-mobile .hyo-cs-sheet .hyo-ts-search { padding: 0 16px 8px; gap: 8px; }
+.is-mobile .hyo-ts-search-field { height: 40px; border-radius: 10px; padding: 0 10px; }
+.is-mobile .hyo-ts-search .hyo-ts-search-field input.hyo-ts-search-input,
+.is-mobile .hyo-ts-search .hyo-ts-search-field input.hyo-ts-search-input:focus { font-size: 14px; }
+.is-mobile .hyo-ts-search .hyo-ts-search-mode { font-size: 12px; }
+.is-mobile .hyo-plugin .hyo-ts-search button.hyo-ts-refresh { width: 40px; height: 40px; border-radius: 10px; }
+.is-mobile .hyo-plugin .hyo-ts-search button.hyo-ts-search-clear { width: 28px; height: 28px; }
+.is-mobile .hyo-ts-list { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+.is-mobile .hyo-ts-card { padding: 13px 12px 10px 14px; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.is-mobile .hyo-ts-card:active { background: var(--background-modifier-hover); }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-ts-act { width: 40px; height: 40px; border-radius: 10px; }
+.is-mobile .hyo-plugin .hyo-chat-panel button.hyo-ts-loadmore { height: 40px; }
+
+/* Opening an earlier conversation: its history is on its way (phone). */
+.hyo-convo-loading,
+.hyo-convo-load-error {
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.hyo-convo-loading p,
+.hyo-convo-load-error p { margin: 0; max-width: 300px; line-height: 1.45; }
+.hyo-convo-load-error { color: var(--text-muted); }
+.hyo-plugin .hyo-chat-panel button.hyo-convo-retry.hyo-convo-retry {
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: 14px;
+  font-weight: 600;
+}
+.hyo-convo-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--background-modifier-border);
+  border-top-color: var(--text-muted);
+  border-radius: 50%;
+  animation: hyo-convo-spin 0.8s linear infinite;
+}
+@keyframes hyo-convo-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .hyo-convo-spinner { animation-duration: 2.4s; }
+}
+
+/* ===== Dock (dock.ts, DockApp.tsx) =====================================
+   A strip on the edge of the window listing the open conversations, and a
+   pop-up to carry one on over the current note. Lives on document.body, so
+   it sits above the workspace but below Obsidian's menus and modals. */
+.hyo-dock-host button.hyo-dock-item,
+.hyo-dock-host button.hyo-dock-icon,
+.hyo-dock-host button.hyo-dock-handle {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  font: inherit;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.hyo-dock {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  /* Above the pop-up, so its hover cards are never hidden behind it. */
+  z-index: calc(var(--layer-popover, 30) + 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 7px;
+  max-height: calc(100vh - 140px);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.hyo-dock-right { right: 0; border-right: none; border-radius: 16px 0 0 16px; }
+/* Beside the ribbon, so it never covers the ribbon's icons. */
+.hyo-dock-left { left: var(--ribbon-width, 44px); border-left: none; border-radius: 0 16px 16px 0; }
+
+.hyo-dock-host .hyo-dock-item {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 650;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.hyo-dock-host button.hyo-dock-item:hover { transform: scale(1.06); }
+.hyo-dock-host .hyo-dock-item.is-active {
+  box-shadow: 0 0 0 2px var(--background-secondary), 0 0 0 4px var(--interactive-accent);
+}
+.hyo-dock-host .hyo-dock-item.hyo-dock-tone-0 { background: rgba(217, 119, 87, 0.18); color: #c15f3c; }
+.hyo-dock-host .hyo-dock-item.hyo-dock-tone-1 { background: rgba(75, 179, 119, 0.18); color: #3e8a5b; }
+.hyo-dock-host .hyo-dock-item.hyo-dock-tone-2 { background: rgba(214, 160, 48, 0.2); color: #a57718; }
+.hyo-dock-host .hyo-dock-item.hyo-dock-tone-3 { background: rgba(98, 115, 196, 0.18); color: #5161a3; }
+.hyo-dock-host .hyo-dock-item.hyo-dock-tone-4 { background: rgba(170, 98, 170, 0.17); color: #8f4f8f; }
+.theme-dark .hyo-dock-host .hyo-dock-item.hyo-dock-tone-0 { color: #e49e86; }
+.theme-dark .hyo-dock-host .hyo-dock-item.hyo-dock-tone-1 { color: #6cc794; }
+.theme-dark .hyo-dock-host .hyo-dock-item.hyo-dock-tone-2 { color: #e0b65c; }
+.theme-dark .hyo-dock-host .hyo-dock-item.hyo-dock-tone-3 { color: #93a2e6; }
+.theme-dark .hyo-dock-host .hyo-dock-item.hyo-dock-tone-4 { color: #cf93cf; }
+
+.hyo-dock-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid var(--background-secondary);
+}
+.hyo-dock-dot-working { background: #4bb377; }
+/* A reply you haven't read: solid, still, in the accent colour. */
+.hyo-dock-dot-unread { background: var(--interactive-accent); }
+.hyo-dock-dot-needs-attention {
+  background: #f0a875;
+  box-shadow: 0 0 0 3px rgba(240, 168, 117, 0.3);
+  animation: hyo-dock-pulse 1.6s ease-in-out infinite;
+}
+@keyframes hyo-dock-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(240, 168, 117, 0.35); }
+  50% { box-shadow: 0 0 0 5px rgba(240, 168, 117, 0.12); }
+}
+
+.hyo-dock-sep { width: 20px; height: 1px; background: var(--background-modifier-border); flex: 0 0 auto; }
+.hyo-dock-host .hyo-dock-icon {
+  position: relative;
+  width: 30px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+}
+.hyo-dock-host .hyo-dock-icon:hover { background: var(--background-modifier-hover); color: var(--text-normal); }
+.hyo-dock-host .hyo-dock-tuck { height: 22px; color: var(--text-faint); }
+
+/* Hover card: the conversation's name and what it's doing or needs. */
+.hyo-dock-tip {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 140px;
+  max-width: 280px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  text-align: left;
+  font-weight: 400;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+  white-space: normal;
+}
+.hyo-dock-right .hyo-dock-tip { right: calc(100% + 14px); }
+.hyo-dock-left .hyo-dock-tip { left: calc(100% + 14px); }
+.hyo-dock-host button:hover > .hyo-dock-tip { opacity: 1; }
+.hyo-dock-tip-title { font-size: 12.5px; font-weight: 600; color: var(--text-normal); line-height: 1.35; }
+.hyo-dock-tip-status { font-size: 11.5px; color: var(--text-muted); line-height: 1.35; }
+.hyo-dock-tip-working { color: #3e8a5b; }
+.theme-dark .hyo-dock-tip-working { color: #6cc794; }
+.hyo-dock-tip-needs-attention { color: var(--interactive-accent); font-weight: 550; }
+.hyo-dock-tip-unread { color: var(--text-normal); font-weight: 550; }
+
+/* Tucked away: a small handle on the edge. */
+.hyo-dock-collapsed { padding: 0; gap: 0; }
+.hyo-dock-host .hyo-dock-handle {
+  position: relative;
+  width: 18px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+.hyo-dock-host .hyo-dock-handle:hover { color: var(--text-normal); }
+.hyo-dock-handle .hyo-dock-dot { top: 3px; width: 9px; height: 9px; border-width: 1.5px; }
+.hyo-dock-right .hyo-dock-handle .hyo-dock-dot { right: auto; left: -4px; }
+.hyo-dock-left .hyo-dock-handle .hyo-dock-dot { right: -4px; }
+
+/* The pop-up. */
+.hyo-dock-pop {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--layer-popover, 30);
+  width: 420px;
+  max-width: calc(100vw - 120px);
+  height: min(640px, calc(100vh - 110px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--background-primary-alt);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.14s ease;
+}
+.hyo-dock-pop.is-hidden { opacity: 0; pointer-events: none; visibility: hidden; }
+.hyo-dock-pop-right { right: 64px; }
+.hyo-dock-pop-left { left: calc(var(--ribbon-width, 44px) + 64px); }
+.hyo-dock-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 10px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  flex: 0 0 auto;
+}
+.hyo-dock-host .hyo-dock-pop-icon { width: 30px; height: 30px; border-radius: 10px; font-size: 13px; }
+.hyo-dock-pop-who { flex: 1; min-width: 0; line-height: 1.3; }
+.hyo-dock-pop-title {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hyo-dock-pop-status { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hyo-dock-pop-body { flex: 1; min-height: 0; }
+.hyo-dock-pop-body .hyo-app { padding-bottom: 0; }
+
+
+/* ── Settings and view layout (moved out of inline styles) ─────────────── */
+.view-header.hyo-hidden-view-header { display: none; }
+.view-content.hyo-view-content { padding: 0; }
+
+.hyo-setting-saved { margin-left: 8px; font-size: 0.8em; color: var(--color-green); opacity: 1; transition: opacity 0.5s; }
+.hyo-setting-saved.is-fading { opacity: 0; }
+
+.setting-item-control input.hyo-input-key { width: 240px; }
+textarea.hyo-textarea-full, .setting-item-control textarea.hyo-textarea-full { width: 100%; font-family: inherit; }
+.setting-item.hyo-setting-stacked { flex-direction: column; align-items: stretch; }
+.setting-item.hyo-setting-stacked .setting-item-control { margin-top: 8px; }
+.setting-item.hyo-setting-stacked > textarea { margin-top: 8px; }
+.setting-item.hyo-setting-stacked .setting-item-control:empty { display: none; }
+
+/* Before Obsidian 1.13: a row that opens a page (Voice, Mobile, …) in place. */
+.setting-item.hyo-settings-page-row { cursor: pointer; }
+.setting-item.hyo-settings-page-row .setting-item-name { font-weight: 600; }
+
+/* Commands: one row per note type, opening in place to show its commands,
+   which sit indented under the type's name. */
+.setting-item.hyo-command-type { cursor: pointer; }
+.hyo-command-type-chevron { display: flex; align-items: center; flex-shrink: 0; margin-inline-end: 6px; color: var(--text-muted); --icon-size: var(--icon-s); transition: transform 120ms ease; }
+.setting-item.hyo-command-type.is-expanded .hyo-command-type-chevron { transform: rotate(90deg); }
+.setting-item.hyo-command-type:focus-visible { outline: 2px solid var(--background-modifier-border-focus); outline-offset: -2px; }
+.setting-item.hyo-command-row { position: relative; padding-top: 6px; padding-bottom: 6px; }
+.setting-item.hyo-command-row .hyo-command-grip { margin-inline-start: 22px; }
+.setting-item.hyo-command-add-row { padding-top: 4px; padding-bottom: 8px; }
+.setting-item button.hyo-command-add { margin-inline-start: 22px; padding: 2px 4px; height: auto; background: none; border: none; box-shadow: none; color: var(--text-muted); font-size: var(--font-ui-small); cursor: pointer; }
+.setting-item button.hyo-command-add:hover { background: none; color: var(--text-accent); }
+.setting-item.hyo-command-row.is-dragging { opacity: 0.5; }
+.setting-item.hyo-command-row .setting-item-control { flex: 1; justify-content: flex-start; }
+.hyo-command-grip { cursor: grab; color: var(--text-faint); display: flex; align-items: center; flex-shrink: 0; }
+.hyo-command-dropline { position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--interactive-accent); display: none; pointer-events: none; }
+.hyo-command-dropline.is-active { display: block; }
+.setting-item-control input.hyo-command-label { width: 170px; flex-shrink: 0; }
+.setting-item-control select.hyo-command-skill { flex: 1; text-align: left; text-align-last: left; }
+.setting-item-control select.hyo-command-skill.is-missing { border-color: var(--text-error); color: var(--text-error); }
+
+/* Phone: lift the panel above the on-screen keyboard. The height is measured
+   at runtime and set as --hyo-keyboard-lift on .hyo-app. */
+.hyo-app.hyo-keyboard-lifted { padding-bottom: var(--hyo-keyboard-lift); }
+
+/* Desktop chat: fixed presentation that used to be inline styles. */
+.hyo-tool-call-header.hyo-tool-call-header-static { cursor: default; }
+.hyo-file-input-hidden { display: none; }
+.hyo-status-spacer { flex: 1; }
+.hyo-context-ring-svg { display: block; }
+/* Status bar pop-ups sit above the bar; their height off the bottom is
+   measured at runtime and set inline. */
+.hyo-status-popup { position: fixed; }
+.hyo-status-popup.hyo-status-popup-left { left: 12px; }
+.hyo-status-popup.hyo-status-popup-right { right: 12px; }
+.hyo-status-popup.hyo-status-popup-perm { right: 60px; }
+.hyo-status-popup.hyo-status-popup-agent { right: 120px; }
+
+/* Settings tab: layout that used to be inline styles. */
+.hyo-settings-intro { margin: 0 0 16px; color: var(--text-muted); font-size: 0.9em; }
+.hyo-settings-steps { margin: 0 0 16px; padding-left: 20px; color: var(--text-muted); font-size: 0.9em; }
+.hyo-setup-status { margin-top: 4px; font-size: 0.95em; }
+/* Status lines (Setup → Claude Code, Mobile → Status). Two classes so the
+   colour wins over the setting description's own muted colour. */
+.hyo-status-text.is-ok { color: var(--color-green); }
+.hyo-status-text.is-warn { color: var(--color-orange); }
+.hyo-status-text.is-bad { color: var(--color-red); }
+.hyo-status-text.is-muted { color: var(--text-muted); }
+.hyo-settings-back { cursor: pointer; color: var(--text-accent); margin: 0 0 14px; font-size: 0.95em; }
+.hyo-confirm-buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
