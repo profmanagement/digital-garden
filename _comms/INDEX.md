@@ -5,6 +5,7 @@
 - [ ] TASK-013: Blogpost — Discourse Graph & PDF-Synthesisierung (DE ✓ | EN ✓)
 
 ## Completed Tasks (recent)
+- [x] DONE-015: Blogpost — API-Key-Sicherheit nach OpenCode-Vorfall (EN + DE)
 - [x] DONE-001: Implement Graph View (interactive visualization)
 - [x] DONE-002: Generate RSS Feeds (EN + DE)
 - [x] DONE-012: Kurzbeitrag — Everything Claude Code (DE + EN)
