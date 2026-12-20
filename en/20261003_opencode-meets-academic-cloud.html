@@ -74,25 +74,25 @@
 <col style="width: 54%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Data type</strong></th>
 <th><strong>Appropriate handling</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Public literature, self-written drafts</td>
 <td>Can be processed after a normal quality check.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Internal teaching materials, unpublished manuscripts</td>
 <td>Only with a clarified institutional basis; selectively rather than the whole vault.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Interview data, performance data, expert assessments, personal cases</td>
 <td>Pseudonymise consistently beforehand; when in doubt, do not process externally.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Particularly sensitive data</td>
 <td>As a rule, a local/isolated solution or an explicitly approved service.</td>
 </tr>
@@ -201,29 +201,29 @@ fi</code></pre>
 <col style="width: 64%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Task</strong></th>
 <th><strong>Option</strong></th>
 <th><strong>Reason for choice</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>General, fast work</td>
 <td>GPT-OSS 120B, <code>low</code></td>
 <td>Very versatile and fast in tests so far</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Demanding qualitative analysis</td>
 <td>GPT-OSS 120B, <code>high</code></td>
 <td>Best tested quality of results</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Coding</td>
 <td>Qwen 3 Coder Next</td>
 <td>Very fast in the coding test; quality needs further testing. Also suitable for agentic tasks</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Research and academic writing</td>
 <td>Qwen 3 30B A3B</td>
 <td>Very fast in the test with average quality</td>
@@ -327,29 +327,29 @@ questions. No statement without a traceable source.</code></pre>
 <col style="width: 81%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Problem</strong></th>
 <th><strong>Countermeasure</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Too much material</td>
 <td>Search → selection → chunks → synthesis instead of the full corpus in the prompt.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Slow/unstable responses</td>
 <td>Use a small control prompt, switch models, use streaming and repeat the test.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Response stays empty</td>
 <td>Check the reasoning setting and <code>max_tokens</code>; with Qwen/Mistral, reduce thinking/reasoning if needed.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Unclear source basis</td>
 <td>Make citations/references mandatory and check them against the primary source.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Risky vault changes</td>
 <td>Staging, diff, backup and explicit approval.</td>
 </tr>

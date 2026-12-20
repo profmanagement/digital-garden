@@ -74,25 +74,25 @@
 <col style="width: 57%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Datensorten</strong></th>
 <th><strong>Geeigneter Umgang</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Öffentliche Literatur, selbst verfasste Entwürfe</td>
 <td>Kann nach normaler Qualitätsprüfung verarbeitet werden.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Interne Lehrmaterialien, noch unveröffentlichte Manuskripte</td>
 <td>Nur bei geklärter institutioneller Grundlage; möglichst selektiv statt als ganze Vault.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Interviewdaten, Leistungsdaten, Gutachten, personenbezogene Fälle</td>
 <td>Vorher konsequent pseudonymisieren; im Zweifel nicht extern verarbeiten.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Besonders sensible Daten</td>
 <td>In der Regel lokale/abgeschottete Lösung oder ein ausdrücklich freigegebener Dienst.</td>
 </tr>
@@ -201,29 +201,29 @@ fi</code></pre>
 <col style="width: 61%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Aufgabe</strong></th>
 <th><strong>Option</strong></th>
 <th><strong>Auswahlgrund</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Allgemeine, schnelle Arbeit</td>
 <td>GPT-OSS 120B, <code>low</code></td>
 <td>Sehr vielseitig und bei bisherigen Tests schnell</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Anspruchsvolle qualitative Analyse</td>
 <td>GPT-OSS 120B, <code>high</code></td>
 <td>Beste getestete Qualität des Ergebnisses</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Coding</td>
 <td>Qwen 3 Coder Next</td>
 <td>Im Coding-Test sehr schnell; Qualität separat weiter testen. Auch für agentische Aufgaben geeignet</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Recherche und wissenschaftliches Schreiben</td>
 <td>Qwen 3 30B A3B</td>
 <td>Im Test sehr schnell bei durchschnittlicher Qualität</td>
@@ -326,29 +326,29 @@ Fragen. Keine Aussage ohne rückverfolgbare Quelle.</code></pre>
 <col style="width: 77%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th><strong>Problem</strong></th>
 <th><strong>Gegenmaßnahme</strong></th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td>Zu viel Material</td>
 <td>Recherche → Auswahl → Chunks → Synthese statt Vollkorpus im Prompt.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Langsame/instabile Antworten</td>
 <td>Kleinen Kontrollprompt, Modellwechsel, Streaming und Wiederholungstest nutzen.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Antwort bleibt leer</td>
 <td>Reasoning-Einstellung und <code>max_tokens</code> prüfen; bei Qwen/Mistral ggf. Thinking/Reasoning reduzieren.</td>
 </tr>
-<tr class="even">
+<tr>
 <td>Unklare Quellenbasis</td>
 <td>Zitate/Fundstellen verpflichtend machen und an Primärquelle prüfen.</td>
 </tr>
-<tr class="odd">
+<tr>
 <td>Riskante Vault-Änderungen</td>
 <td>Staging, Diff, Backup und explizite Freigabe.</td>
 </tr>
